@@ -3,68 +3,25 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Systems Kitchen: IoT | Akshay Kargaonkar</title>
   <meta name="description" content="Case study: IoT-enabled systems kitchen project by Akshay Kargaonkar at DG Takano.">
 
-  <!-- favicon -->
-  <link rel="shortcut icon" href="./assets/images/5a-faucet/5a-faucet-3.jpg" type="image/x-icon">
+    <link rel="canonical" href="https://akshaykargaonkar.github.io/System-kitchen.html">
+  <meta name="theme-color" content="#121212">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Systems Kitchen: IoT | Akshay Kargaonkar">
+  <meta property="og:description" content="Case study: IoT-enabled systems kitchen project by Akshay Kargaonkar at DG Takano.">
+  <meta property="og:url" content="https://akshaykargaonkar.github.io/System-kitchen.html">
+  <meta property="og:image" content="https://akshaykargaonkar.github.io/assets/system-kitchen/system-kitchen-1.jpg">
+  <meta name="twitter:card" content="summary_large_image">
 
-  <!-- custom css link -->
-  <link rel="stylesheet" href="./assets/css/style.css">
-
-  <!--
-    - google font link
-  -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-  <style>
-        /* Default height for the figure with specific ID */
-    @media (min-width: 370px) {
-    #test {
-      width: 200px;
-    }
-    #testv {
-      width: 100px;
-    }
-    #dof {
-      width: 100px;
-    }
-    #switch {
-      width: 150px;
-    }
-  }
-  
-  @media (min-width: 566px) {
-    #dof {
-      width: 150px;
-    }
-    #switch {
-      width: 225px;
-    }
-  }
-
-  @media (min-width: 660px) {
-    #dof {
-      width: 180px;
-    }
-    #switch {
-      width: 270px;
-    }
-  }
-
-  @media (min-width: 1024px) {
-    #dof {
-      width: 250px;
-    }
-    #switch {
-      width: 375px;
-    }
-  }
-    </style>
+  <link rel="icon" type="image/png" href="./assets/media/img/favicon.png">
+  <link rel="apple-touch-icon" href="./assets/media/img/apple-touch-icon.png">
+  <link rel="preload" href="./assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./assets/css/style.css?v=2">
+  <script src="./assets/js/script.js?v=2" defer></script>
 </head>
 
 <body>
@@ -75,8 +32,7 @@
     <span class="lang-label-ja">English</span>
   </button>
 
-
-  <!--
+<!--
     - #MAIN
   -->
 
@@ -91,7 +47,7 @@
       <div class="sidebar-info">
 
         <figure class="avatar-box">
-          <img src="./assets/images/IMG_1392.jpg" alt="Akshay Kargaonkar" width="80">
+          <img src="./assets/media/img/avatar-320.webp" srcset="./assets/media/img/avatar-160.webp 160w, ./assets/media/img/avatar-320.webp 320w" sizes="150px" width="150" height="150" alt="Akshay Kargaonkar" fetchpriority="high">
         </figure>
 
         <div class="info-content">
@@ -103,7 +59,7 @@
         <button class="info_more-btn" data-sidebar-btn>
           <span data-en="Show Contacts" data-ja="連絡先を表示">Show Contacts</span>
 
-          <ion-icon name="chevron-down"></ion-icon>
+          <ion-icon><svg aria-hidden="true" viewBox="0 0 512 512"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="48" d="M112 184l144 144 144-144"/></svg></ion-icon>
         </button>
 
       </div>
@@ -117,13 +73,13 @@
           <li class="contact-item">
 
             <div class="icon-box">
-              <ion-icon name="mail-outline"></ion-icon>
+              <ion-icon><svg aria-hidden="true" viewBox="0 0 512 512"><rect x="48" y="96" width="416" height="320" rx="40" ry="40" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--ionicon-stroke-width,32px)"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--ionicon-stroke-width,32px)" d="M112 160l144 112 144-112"/></svg></ion-icon>
             </div>
 
             <div class="contact-info">
               <p class="contact-title" data-en="Email" data-ja="メール">Email</p>
 
-              <a href="mailto:ak2603kargaonkar@gmail.com" class="contact-link">ak2603kargaonkar@gmail.com</a>
+              <a href="mailto:ak2603kargaonkar@gmail.com" class="contact-link" title="ak2603kargaonkar@gmail.com">ak2603kargaonkar@gmail.com</a>
             </div>
 
           </li>
@@ -131,13 +87,13 @@
           <li class="contact-item">
 
             <div class="icon-box">
-              <ion-icon name="phone-portrait-outline"></ion-icon>
+              <ion-icon><svg aria-hidden="true" viewBox="0 0 512 512"><rect x="128" y="16" width="256" height="480" rx="48" ry="48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--ionicon-stroke-width,32px)"/><path d="M176 16h24a8 8 0 018 8h0a16 16 0 0016 16h64a16 16 0 0016-16h0a8 8 0 018-8h24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--ionicon-stroke-width,32px)"/></svg></ion-icon>
             </div>
 
             <div class="contact-info">
               <p class="contact-title" data-en="Phone" data-ja="電話">Phone</p>
 
-              <a href="tel:+8108020726419" class="contact-link">+81-080-2072-6419</a>
+              <a href="tel:+818020726419" class="contact-link">+81-80-2072-6419</a>
             </div>
 
           </li>
@@ -145,7 +101,7 @@
           <li class="contact-item">
 
             <div class="icon-box">
-              <ion-icon name="location-outline"></ion-icon>
+              <ion-icon><svg aria-hidden="true" viewBox="0 0 512 512"><path d="M256 48c-79.5 0-144 61.39-144 137 0 87 96 224.87 131.25 272.49a15.77 15.77 0 0025.5 0C304 409.89 400 272.07 400 185c0-75.61-64.5-137-144-137z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--ionicon-stroke-width,32px)"/><circle cx="256" cy="192" r="48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--ionicon-stroke-width,32px)"/></svg></ion-icon>
             </div>
 
             <div class="contact-info">
@@ -163,20 +119,20 @@
        <ul class="social-list">
 
   <li class="social-item">
-    <a href="https://www.linkedin.com/in/akshay-kargaonkar" class="social-link" target="_blank" rel="noopener noreferrer">
-      <ion-icon name="logo-linkedin"></ion-icon>
+    <a href="https://www.linkedin.com/in/akshay-kargaonkar" aria-label="LinkedIn" class="social-link" target="_blank" rel="noopener noreferrer">
+      <ion-icon><svg aria-hidden="true" viewBox="0 0 512 512"><path d="M444.17 32H70.28C49.85 32 32 46.7 32 66.89v374.72C32 461.91 49.85 480 70.28 480h373.78c20.54 0 35.94-18.21 35.94-38.39V66.89C480.12 46.7 464.6 32 444.17 32zm-273.3 373.43h-64.18V205.88h64.18zM141 175.54h-.46c-20.54 0-33.84-15.29-33.84-34.43 0-19.49 13.65-34.42 34.65-34.42s33.85 14.82 34.31 34.42c-.01 19.14-13.31 34.43-34.66 34.43zm264.43 229.89h-64.18V296.32c0-26.14-9.34-44-32.56-44-17.74 0-28.24 12-32.91 23.69-1.75 4.2-2.22 9.92-2.22 15.76v113.66h-64.18V205.88h64.18v27.77c9.34-13.3 23.93-32.44 57.88-32.44 42.13 0 74 27.77 74 87.64z"/></svg></ion-icon>
     </a>
   </li>
 
   <li class="social-item">
-    <a href="https://github.com/AkshayKargaonkar" class="social-link" target="_blank" rel="noopener noreferrer">
-      <ion-icon name="logo-github"></ion-icon>
+    <a href="https://github.com/AkshayKargaonkar" aria-label="GitHub" class="social-link" target="_blank" rel="noopener noreferrer">
+      <ion-icon><svg aria-hidden="true" viewBox="0 0 512 512"><path d="M256 32C132.3 32 32 134.9 32 261.7c0 101.5 64.2 187.5 153.2 217.9a17.56 17.56 0 003.8.4c8.3 0 11.5-6.1 11.5-11.4 0-5.5-.2-19.9-.3-39.1a102.4 102.4 0 01-22.6 2.7c-43.1 0-52.9-33.5-52.9-33.5-10.2-26.5-24.9-33.6-24.9-33.6-19.5-13.7-.1-14.1 1.4-14.1h.1c22.5 2 34.3 23.8 34.3 23.8 11.2 19.6 26.2 25.1 39.6 25.1a63 63 0 0025.6-6c2-14.8 7.8-24.9 14.2-30.7-49.7-5.8-102-25.5-102-113.5 0-25.1 8.7-45.6 23-61.6-2.3-5.8-10-29.2 2.2-60.8a18.64 18.64 0 015-.5c8.1 0 26.4 3.1 56.6 24.1a208.21 208.21 0 01112.2 0c30.2-21 48.5-24.1 56.6-24.1a18.64 18.64 0 015 .5c12.2 31.6 4.5 55 2.2 60.8 14.3 16.1 23 36.6 23 61.6 0 88.2-52.4 107.6-102.3 113.3 8 7.1 15.2 21.1 15.2 42.5 0 30.7-.3 55.5-.3 63 0 5.4 3.1 11.5 11.4 11.5a19.35 19.35 0 004-.4C415.9 449.2 480 363.1 480 261.7 480 134.9 379.7 32 256 32z"/></svg></ion-icon>
     </a>
   </li>
 
   <li class="social-item">
-    <a href="https://www.instagram.com/akshay.kargaonkar" class="social-link" target="_blank" rel="noopener noreferrer">
-      <ion-icon name="logo-instagram"></ion-icon>
+    <a href="https://www.instagram.com/akshay.kargaonkar" aria-label="Instagram" class="social-link" target="_blank" rel="noopener noreferrer">
+      <ion-icon><svg aria-hidden="true" viewBox="0 0 512 512"><path d="M349.33 69.33a93.62 93.62 0 0193.34 93.34v186.66a93.62 93.62 0 01-93.34 93.34H162.67a93.62 93.62 0 01-93.34-93.34V162.67a93.62 93.62 0 0193.34-93.34h186.66m0-37.33H162.67C90.8 32 32 90.8 32 162.67v186.66C32 421.2 90.8 480 162.67 480h186.66C421.2 480 480 421.2 480 349.33V162.67C480 90.8 421.2 32 349.33 32z"/><path d="M377.33 162.67a28 28 0 1128-28 27.94 27.94 0 01-28 28zM256 181.33A74.67 74.67 0 11181.33 256 74.75 74.75 0 01256 181.33m0-37.33a112 112 0 10112 112 112 112 0 00-112-112z"/></svg></ion-icon>
     </a>
   </li>
 
@@ -186,11 +142,7 @@
 
     </aside>
 
-
-
-
-
-    <!--
+<!--
       - #main-content
     -->
 
@@ -206,7 +158,7 @@
 
           <li class="navbar-item">
            <!-- <button class="navbar-link active" data-nav-link>Projects</button>-->
-            <a href="/index.html#projects" class="navbar-link active" data-nav-link data-en="Main Menu" data-ja="メインメニュー">Main Menu</a>
+            <a href="./index.html#projects" class="navbar-link active" data-nav-link data-en="Main Menu" data-ja="メインメニュー">Main Menu</a>
           </li>
           
         </ul>
@@ -232,13 +184,12 @@
       </ul>
 
         <figure class="project-img">
-                  <img src="./assets/system-kitchen/system-kitchen-1.jpg" alt="システムキッチン外観" loading="lazy">
+                  <img src="./assets/media/img/system-kitchen-1-960.webp" srcset="./assets/media/img/system-kitchen-1-480.webp 480w, ./assets/media/img/system-kitchen-1-960.webp 960w, ./assets/media/img/system-kitchen-1-1600.webp 1600w" sizes="(min-width: 1250px) 840px, (min-width: 1024px) 890px, (min-width: 768px) 640px, 92vw" width="1666" height="937" alt="5a faucet with a cutaway of the sensors inside its body" loading="lazy" decoding="async">
         </figure>
 
-        
-        <section class="about-text">
+<section class="about-text">
           
-          <p style="margin-bottom: 50px; text-align:justify;"
+          <p style="margin-bottom: 50px; "
              data-en="I led a small engineering team in the mechanical development of an IoT-integrated kitchen faucet, focusing on delivering a reliable and scalable solution. This included designing and embedding flow and temperature sensors directly into a custom faucet body, with careful consideration for manufacturability and cost efficiency."
              data-ja="IoT統合キッチン蛇口の機械開発において小規模なエンジニアリングチームをリードしました。信頼性が高くスケーラブルなソリューションの提供に注力し、カスタム蛇口ボディへのフロー・温度センサーの設計・組み込みを、製造性とコスト効率を考慮しながら実現しました。">
             I led a small engineering team in the mechanical development of an IoT-integrated kitchen faucet, 
@@ -249,10 +200,10 @@
           </p>
 
           <figure class="project-img">
-                  <img src="./assets/system-kitchen/system-kitchen-2.jpg" alt="フロー・温度センサー統合" loading="lazy">
+                  <img src="./assets/media/img/system-kitchen-2-960.webp" srcset="./assets/media/img/system-kitchen-2-480.webp 480w, ./assets/media/img/system-kitchen-2-960.webp 960w, ./assets/media/img/system-kitchen-2-1600.webp 1600w" sizes="(min-width: 1250px) 840px, (min-width: 1024px) 890px, (min-width: 768px) 640px, 92vw" width="1666" height="937" alt="Flow sensor, thermistor, ESP32 and LED inside the faucet body" loading="lazy" decoding="async">
           </figure>
 
-          <p style="margin-bottom: 50px; text-align:justify;"
+          <p style="margin-bottom: 50px; "
              data-en="A conventional faucet body was transformed into a smart system by integrating a flow sensor to monitor water usage, a thermistor for precise temperature measurement, and an LED indicator to provide intuitive feedback. The LED glows red to indicate connection issues, green for a stable Wi-Fi link, and blue when data recording is in progress."
              data-ja="従来の蛇口ボディを、水使用量を監視するフローセンサー、精密な温度測定用のサーミスター、直感的なフィードバックを提供するLEDインジケーターを統合したスマートシステムへと改良しました。LEDは接続問題を赤、安定したWi-Fi接続を緑、データ記録中を青で表示します。">
             A conventional faucet body was transformed into a smart system by integrating a flow sensor to monitor water usage, 
@@ -263,10 +214,10 @@
           </p>
 
           <figure class="project-img">
-                  <img src="./assets/system-kitchen/system-kitchen-3.jpg" alt="システム回路図" loading="lazy">
+                  <img src="./assets/media/img/system-kitchen-3-960.webp" srcset="./assets/media/img/system-kitchen-3-480.webp 480w, ./assets/media/img/system-kitchen-3-960.webp 960w, ./assets/media/img/system-kitchen-3-1600.webp 1600w" sizes="(min-width: 1250px) 840px, (min-width: 1024px) 890px, (min-width: 768px) 640px, 92vw" width="1957" height="798" alt="Circuit schematic and program flow" loading="lazy" decoding="async">
           </figure>
 
-          <p style="margin-bottom: 50px; text-align:justify;"
+          <p style="margin-bottom: 50px; "
              data-en="The above diagram illustrates the schematic and core logic of the system. It employs pseudo-parallelism through concurrency, enabling the ESP32-C3 to record sensor data and transmit it over Wi-Fi simultaneously without blocking other operations. By leveraging FreeRTOS, the system efficiently manages independent tasks such as data acquisition and Wi-Fi communication so that each runs without interrupting the other. A queue mechanism ensures that data is reliably buffered before transmission, safeguarding against potential losses during temporary network disruptions."
              data-ja="上の図はシステムの回路図と核となるロジックを示しています。並行処理による擬似並列処理を採用しており、ESP32-C3がセンサーデータの記録とWi-Fi送信を同時に行えます。FreeRTOSを活用することで、データ取得とWi-Fi通信などの独立したタスクを効率的に管理します。キューメカニズムにより、送信前のデータが確実にバッファリングされ、一時的なネットワーク中断による損失を防ぎます。">
             The above diagram illustrates the schematic and core logic of the system. 
@@ -277,641 +228,25 @@
           </p>
 
           <figure class="project-img">
-                  <img src="./assets/system-kitchen/k-smart.png" alt="K-Smartダッシュボード" loading="lazy">
+                  <img src="./assets/media/img/k-smart-960.webp" srcset="./assets/media/img/k-smart-480.webp 480w, ./assets/media/img/k-smart-960.webp 960w, ./assets/media/img/k-smart-1600.webp 1600w" sizes="(min-width: 1250px) 840px, (min-width: 1024px) 890px, (min-width: 768px) 640px, 92vw" width="3309" height="4295" alt="K-Smart dashboard showing flow rate, temperature and water use" loading="lazy" decoding="async">
           </figure>
 
-          <p style="margin-bottom: 50px; text-align:justify;"
+          <p style="margin-bottom: 50px; "
              data-en="Users can easily access their data by logging into their account on the K-Smart website. The information is presented in a clean, minimalistic layout that makes it simple to review and understand."
              data-ja="ユーザーはK-Smartウェブサイトのアカウントにログインするだけでデータにアクセスできます。情報はシンプルで最小限のレイアウトで表示され、確認・理解しやすい設計になっています。">
             Users can easily access their data by logging into their account on the K-Smart website. The information is presented in a clean, minimalistic layout that makes it simple to review and understand.
           </p>
 
+<h3 class="h3 testimonials-title" data-en="Future scope" data-ja="今後の展望">Future scope</h3>
 
-          <h3 class="h3 testimonials-title" data-en="Future scope" data-ja="今後の展望">Future scope</h3>
-
-
-          <p style="margin-bottom: 50px; text-align:justify;"
+<p style="margin-bottom: 50px; "
              data-en="The system can be further optimized by eliminating the external USB power source. By integrating a low-power nRF5340 microcontroller, a 3.7V lithium battery, and a micro-hydro generator, the setup can sustain itself by harvesting energy directly from water flow, continually charging the battery during operation. This would enable a fully autonomous, self-powered solution with significantly reduced energy requirements."
              data-ja="外部USB電源を排除することで、システムをさらに最適化できます。低消費電力nRF5340マイクロコントローラー、3.7Vリチウムバッテリー、マイクロ水力発電機を統合することで、水流から直接エネルギーを回収し、動作中に継続的にバッテリーを充電する自立型システムが実現できます。完全に自律的な自己電力供給型ソリューションとなり、エネルギー要件を大幅に削減できます。">
             The system can be further optimized by eliminating the external USB power source. By integrating a low-power nRF5340 microcontroller, a 3.7 V lithium battery, and a micro-hydro generator, the setup can sustain itself by harvesting energy directly from water flow, continually charging the battery during operation. This would enable a fully autonomous, 
             self-powered solution with significantly reduced energy requirements.
           </p>
 
-
-
-        </section>
-
-        <!--
-          - testimonials
-     
-
-        <section class="testimonials">
-
-          <h3 class="h3 testimonials-title"></h3>
-
-          <ul class="testimonials-list has-scrollbar">
-
-            <li class="testimonials-item">
-              <div class="content-card" data-testimonials-item="" style="padding: 30px;">
- <a href="https://www.whipsaw.com/latest/a-water-saving-innovation-designed-by-whipsaw-and-dg-takano" target="_blank" rel="noopener noreferrer">
-                <figure class="testimonials-avatar-box">
-                  <img src="./assets/5a-faucet/whipsaw.svg" alt="whipsaw" loading="lazy" style="width: calc(100% / 2);position: relative;transform: translateX(calc(50% - 5px));">
-                </figure>
- </a>
-                <h4 class="h4 testimonials-item-title" data-testimonials-title></h4>
-
-                <div class="testimonials-text" data-testimonials-text>
-                </div>
-
-              </div>
-            </li>
-
-            <li class="testimonials-item">
-              <div class="content-card" data-testimonials-item="" style="padding: 30px;">
-<a href="https://meliordesign.com/" target="_blank" rel="noopener noreferrer">
-                <figure class="testimonials-avatar-box">
-                 <img src="./assets/5a-faucet/meliordesign.png" alt="meliordesign" loading="lazy" style="width: calc(100% / 2);position: relative;transform: translateX(calc(50% - 5px));">
-</a>
-                <h4 class="h4 testimonials-item-title" data-testimonials-title></h4>
-
-                <div class="testimonials-text" data-testimonials-text>
-                </div>
-
-              </div>
-            </li>
-
-          </ul>
-
-        </section>
-
-
-        <!--
-          - testimonials modal
-        
-
-        <div class="modal-container" data-modal-container>
-
-          <div class="overlay" data-overlay></div>
-
-          <section class="testimonials-modal">
-
-            <button class="modal-close-btn" data-modal-close-btn>
-              <ion-icon name="close-outline"></ion-icon>
-            </button>
-
-            <div class="modal-img-wrapper">
-              <figure class="modal-avatar-box">
-                <img src="./assets/images/avatar-1.png" alt="TUM" width="80" data-modal-img>
-              </figure>
-
-            </div>
-
-            <div class="modal-content">
-
-              <h4 class="h3 modal-title" data-modal-title>TUM, Germany</h4>
-
-              <time datetime="2021-06-14">Apr 2025 - Ongoing</time>
-
-              <div data-modal-text>
-                <p>
-                  Richard was hired to create a corporate identity. We were very pleased with the work done. She has a
-                  lot of experience
-                  and is very concerned about the needs of client. Lorem ipsum dolor sit amet, ullamcous cididt
-                  consectetur adipiscing
-                  elit, seds do et eiusmod tempor incididunt ut laborels dolore magnarels alia.
-                </p>
-              </div>
-
-            </div>
-
-          </section>
-
-        </div>
-
-</article>
-      <!--
-        - #RESUME
-     
-
-      <article class="resume" data-page="resume">
-
-        <header>
-          <h2 class="h2 article-title">Resume</h2>
-        </header>
- <section class="pdf-viewer" style="width: 100%; height: 100vh; overflow: hidden;">
-  <iframe src="./CV_2_page.pdf" 
-          style="width: 100%; height: 100%; max-width: 100%; max-height: 100vh;" 
-          frameborder="0" scrolling="auto"></iframe>
 </section>
-    
-      </article>
-
-
-      <!--
-        - #TRANSCRIPTS
-     
- 
-      <article class="transcripts" data-page="transcripts">
-
-        <header>
-          <h2 class="h2 article-title">Transcripts</h2>
-        </header>
-<section class="pdf-viewer" style="width: 100%; height: 100vh; overflow: hidden;">
-  <iframe src="./18je0074_transcript.PDF" 
-        style="width: 100%; height: 100%; max-width: 100%; max-height: 100vh;" 
-          frameborder="0" scrolling="auto"></iframe>
-</section>
- 
-      </article>
-
-      
-      <!--
-        - #PROJECTS
-      
-
-      <article class="portfolio" data-page="projects">
-
-        <header>
-          <h2 class="h2 article-title">Projects</h2>
-        </header>
-
-        <section class="projects">
-
-          <ul class="filter-list">
-
-            <li class="filter-item">
-              <button class="active" data-filter-btn>All</button>
-            </li>
-
-            <li class="filter-item">
-              <button data-filter-btn>Web design</button>
-            </li>
-
-            <li class="filter-item">
-              <button data-filter-btn>Applications</button>
-            </li>
-
-            <li class="filter-item">
-              <button data-filter-btn>Web development</button>
-            </li>
-
-          </ul>
-
-          <div class="filter-select-box">
-
-            <button class="filter-select" data-select>
-
-              <div class="select-value" data-selecct-value>Select category</div>
-
-              <div class="select-icon">
-                <ion-icon name="chevron-down"></ion-icon>
-              </div>
-
-            </button>
-
-            <ul class="select-list">
-
-              <li class="select-item">
-                <button data-select-item>All</button>
-              </li>
-
-              <li class="select-item">
-                <button data-select-item>Web design</button>
-              </li>
-
-              <li class="select-item">
-                <button data-select-item>Applications</button>
-              </li>
-
-              <li class="select-item">
-                <button data-select-item>Web development</button>
-              </li>
-
-            </ul>
-
-          </div>
-
-          <ul class="project-list">
-
-            <li class="project-item  active" data-filter-item data-category="web development">
-              <a href="#">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-1.jpg" alt="finance" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Finance</h3>
-
-                <p class="project-category">Web development</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="web development">
-              <a href="#">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-2.png" alt="orizon" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Orizon</h3>
-
-                <p class="project-category">Web development</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="web design">
-              <a href="#">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-3.jpg" alt="fundo" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Fundo</h3>
-
-                <p class="project-category">Web design</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="applications">
-              <a href="#">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-4.png" alt="brawlhalla" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Brawlhalla</h3>
-
-                <p class="project-category">Applications</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="web design">
-              <a href="#">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-5.png" alt="dsm." loading="lazy">
-                </figure>
-
-                <h3 class="project-title">DSM.</h3>
-
-                <p class="project-category">Web design</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="web design">
-              <a href="#">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-6.png" alt="metaspark" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">MetaSpark</h3>
-
-                <p class="project-category">Web design</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="web development">
-              <a href="#">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-7.png" alt="summary" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Summary</h3>
-
-                <p class="project-category">Web development</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="applications">
-              <a href="#">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-8.jpg" alt="task manager" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Task Manager</h3>
-
-                <p class="project-category">Applications</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="web development">
-              <a href="#">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-9.png" alt="arrival" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Arrival</h3>
-
-                <p class="project-category">Web development</p>
-
-              </a>
-            </li>
-
-          </ul>
-
-        </section>
-
-      </article>
-
-
-
-
-
-      <!--
-        - #LIFE-LOGS
-     
-
-      <article class="blog" data-page="life-logs">
-
-        <header>
-          <h2 class="h2 article-title">Life-Logs</h2>
-        </header>
-
-        <section class="blog-posts">
-
-          <ul class="blog-posts-list">
-
-            <li class="blog-post-item">
-  <a href="https://www.linkedin.com/feed/update/urn:li:activity:7153650369120636929/" target="_blank" rel="noopener noreferrer">
-
-    <figure class="blog-banner-box">
-      <img src="./assets/images/life-logs-1.jpeg" alt="life-logs-1" loading="lazy">
-                </figure>
-
-    <div class="blog-content">
-
-      <div class="blog-meta">
-        <p class="blog-category">Recognition</p>
-
-        <span class="dot"></span>
-
-        <time datetime="2022-02-23">Jan 2024</time>
-      </div>
-
-      <h3 class="h3 blog-item-title">Got featured on a Japanese TV show - Ikegami Sensei</h3>
-
-      <p class="blog-text">
-      </p>
-
-    </div>
-
-  </a>
-</li>
-
-            <li class="blog-post-item">
-               <a href="javascript:void(0)">
-
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/padi.jpeg" alt="Open Water Diver" loading="lazy">
-                </figure>
-
-                <div class="blog-content">
-
-                  <div class="blog-meta">
-                    <p class="blog-category">Certification</p>
-
-                    <span class="dot"></span>
-
-                    <time datetime="2022-02-23">Jul 2023</time>
-                  </div>
-
-                  <h3 class="h3 blog-item-title">received my Open Water Diver Certification!</h3>
-                    <p class="blog-text">
-                    </p>
-                </div>
-
-               </a>
-            </li>
-
-            <li class="blog-post-item">
-              <a href="https://www.red-dot.org/project/meliordesign-dishware-67770" target="_blank" rel="noopener noreferrer">
-
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/red-dot.jpg" alt="Red Dot Award 2024" loading="lazy">
-                </figure>
-
-                <div class="blog-content">
-
-                  <div class="blog-meta">
-                    <p class="blog-category">Recognition</p>
-
-                    <span class="dot"></span>
-
-                    <time datetime="2022-02-23">Jun 2024</time>
-                  </div>
-
-                  <h3 class="h3 blog-item-title">Received Red Dot Design Awards 2024</h3>
-
-                  <p class="blog-text">
-                  </p>
-
-                </div>
-
-              </a>
-            </li>
-
-            <li class="blog-post-item">
-                <a href="javascript:void(0)">
-
-                <figure class="blog-banner-box-vertical">
-                  <img src="./assets/images/live-sketch.jpeg" alt="UI interactions of the week" loading="lazy">
-                </figure>
-
-                <div class="blog-content">
-
-                  <div class="blog-meta">
-                    <p class="blog-category">Creative</p>
-
-                    <span class="dot"></span>
-
-                    <time datetime="2022-02-23">Jul 2023</time>
-                  </div>
-
-                  <h3 class="h3 blog-item-title">A day out live setching in Osaka</h3>
-
-                  <p class="blog-text">
-            
-                  </p>
-
-                </div>
-
-              </a>
-            </li>
-
-            <li class="blog-post-item">
-                <a href="javascript:void(0)">
-
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/blog-5.jpg" alt="The forgotten art of spacing" loading="lazy">
-                </figure>
-
-                <div class="blog-content">
-
-                  <div class="blog-meta">
-                    <p class="blog-category">Design</p>
-
-                    <span class="dot"></span>
-
-                    <time datetime="2022-02-23">Fab 23, 2022</time>
-                  </div>
-
-                  <h3 class="h3 blog-item-title">The forgotten art of spacing</h3>
-
-                  <p class="blog-text">
-                    Maxime placeat, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-                  </p>
-
-                </div>
-
-              </a>
-            </li>
-
-            <li class="blog-post-item">
-              <a href="javascript:void(0)">
-
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/blog-6.jpg" alt="Design digest #79" loading="lazy">
-                </figure>
-
-                <div class="blog-content">
-
-                  <div class="blog-meta">
-                    <p class="blog-category">Design</p>
-
-                    <span class="dot"></span>
-
-                    <time datetime="2022-02-23">Fab 23, 2022</time>
-                  </div>
-
-                  <h3 class="h3 blog-item-title">Design digest #79</h3>
-
-                  <p class="blog-text">
-                    Optio cumque nihil impedit uo minus quod maxime placeat, velit esse cillum.
-                  </p>
-
-                </div>
-
-              </a>
-            </li>
-
-          </ul>
-
-        </section>
-
-      </article>
-
-
-
-
-
-      <!--
-        - #CONTACT
-      
-
-      <article class="contact" data-page="contact">
-
-        <header>
-          <h2 class="h2 article-title">Contact</h2>
-        </header>
-
-        <section class="mapbox" data-mapbox>
-          <figure>
-            <iframe
-              src="https://maps.google.com/maps?q=Ichikawa,%20Chiba,%20Japan&amp;z=12&amp;output=embed"
-              width="400" height="300" loading="lazy"></iframe>
-          </figure>
-        </section>
-
-        <section class="contact-form">
-  <h3 class="h3 form-title">Contact Form</h3>
-
-  <form action="https://formspree.io/f/mgvwbley" method="POST" class="form">
-
-    <div class="input-wrapper">
-      <input type="text" name="fullname" class="form-input" placeholder="Full name" required>
-
-      <input type="email" name="email" class="form-input" placeholder="Email address" required>
-    </div>
-
-    <textarea name="message" class="form-input" placeholder="Your Message" required></textarea>
-
-    <button class="form-btn" type="submit">
-      <ion-icon name="paper-plane"></ion-icon>
-      <span>Send Message</span>
-    </button>
-
-  </form>
-</section>
-
-      </article>
-
-    </div>
-
-  </main>
-
-
-
-
-
-
-  <!--
-    - custom js link
-  -->
-<script type="module" src="./assets/js/script.js"></script>
-
-  <!--
-    - ionicon link
-  -->
-  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
-  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
 
 </body>
 
