@@ -2654,3 +2654,6 @@ ion-icon svg { display: block; width: 100%; height: 100%; fill: currentColor; }
 /* wide logos stay readable in the detail window */
 .modal-img-wrapper { flex: none; }
 .modal-avatar-box img { width: 100px; max-width: none; height: 65px; object-fit: contain; }
+
+/* the hover shade covers the whole frame; let clicks through to video controls */
+.project-img::before { pointer-events: none; }
