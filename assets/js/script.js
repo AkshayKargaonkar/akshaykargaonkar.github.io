@@ -1,329 +1,260 @@
 'use strict';
 
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Storage can be blocked (private mode), so never let it stop the page
+const store = {
+  get(key) { try { return localStorage.getItem(key); } catch { return null; } },
+  set(key, value) { try { localStorage.setItem(key, value); } catch { /* not saved */ } },
+};
+
 // ------------------------------------------------------------------
-// Language toggle (EN / JA)
+// Language (EN / JA)
+// Every translatable element carries data-en and data-ja attributes.
 // ------------------------------------------------------------------
-// How it works:
-//   - Every translatable element carries data-en and data-ja attributes.
-//   - applyLanguage() swaps textContent to the right version.
-//   - The choice is saved to localStorage and restored on every page load.
-//   - The toggle button itself shows the *opposite* language label so it
-//     acts as a "switch to" indicator rather than a "current" indicator.
+const isJa = () => document.documentElement.lang === 'ja';
 
 function applyLanguage(lang) {
-  document.querySelectorAll('[data-en]').forEach(el => {
-    const text = (lang === 'ja' && el.dataset.ja) ? el.dataset.ja : el.dataset.en;
-
-    // A <p> containing only <br> tags is still a text element — swap it with
-    // textContent (which removes the <br>s, which is fine since the translation
-    // is plain text without line breaks).
-    // Elements with meaningful child elements like <figure> or <p> are skipped
-    // here because their own child <p> tags carry the data-en/data-ja attributes.
-    const onlyBrChildren = Array.from(el.children).every(c => c.tagName === 'BR');
-
-    if (el.children.length === 0 || onlyBrChildren) {
-      el.textContent = text;
-    }
-  });
-
-  // swap input/textarea placeholders
-  document.querySelectorAll('[data-placeholder-en]').forEach(el => {
-    el.placeholder = (lang === 'ja' && el.dataset.placeholderJa)
-      ? el.dataset.placeholderJa
-      : el.dataset.placeholderEn;
-  });
-
-  // swap CV iframe src between CV.pdf and CVJP.pdf
-  const cvIframe = document.querySelector('iframe[data-src-ja]');
-  if (cvIframe) {
-    // use data-src-en (never removed) not data-src (removed after first lazy-load)
-    const newSrc = (lang === 'ja') ? cvIframe.dataset.srcJa : cvIframe.dataset.srcEn;
-    if (cvIframe.src && !cvIframe.src.endsWith('about:blank')) {
-      cvIframe.src = newSrc;
-    }
-    // update so the lazy-load handler picks the right file on first open
-    cvIframe.dataset.activeSrc = newSrc;
+  for (const el of $$('[data-en]')) {
+    const plain = [...el.children].every((child) => child.tagName === 'BR');
+    if (plain) el.textContent = (lang === 'ja' && el.dataset.ja) || el.dataset.en;
+  }
+  for (const el of $$('[data-placeholder-en]')) {
+    el.placeholder = (lang === 'ja' && el.dataset.placeholderJa) || el.dataset.placeholderEn;
   }
 
-  // update the <html lang="..."> attribute so the CSS :lang() selector
-  // can show/hide the correct toggle label
-  document.documentElement.lang = lang;
+  // the CV exists in both languages
+  const cvFrame = $('iframe[data-src-ja]');
+  if (cvFrame) {
+    cvFrame.dataset.activeSrc = lang === 'ja' ? cvFrame.dataset.srcJa : cvFrame.dataset.srcEn;
+    if (cvFrame.hasAttribute('src')) cvFrame.src = cvFrame.dataset.activeSrc;
+  }
+  const cvLink = $('#cv-link');
+  if (cvLink) cvLink.href = lang === 'ja' ? cvLink.dataset.hrefJa : cvLink.dataset.hrefEn;
 
-  localStorage.setItem('lang', lang);
+  document.documentElement.lang = lang;
+  store.set('lang', lang);
 }
 
-window.addEventListener('DOMContentLoaded', function () {
-  const langBtn = document.getElementById('lang-toggle');
-  if (!langBtn) return;
-
-  // restore the last chosen language, defaulting to English
-  applyLanguage(localStorage.getItem('lang') || 'en');
-
-  langBtn.addEventListener('click', function () {
-    const current = document.documentElement.lang || 'en';
-    applyLanguage(current === 'en' ? 'ja' : 'en');
-  });
-});
+const langBtn = $('#lang-toggle');
+if (langBtn) {
+  applyLanguage(store.get('lang') === 'ja' ? 'ja' : 'en');
+  langBtn.addEventListener('click', () => applyLanguage(isJa() ? 'en' : 'ja'));
+}
 
 // ------------------------------------------------------------------
-
-// controls whether the frame-sequence animations on the Designs tab
-// are allowed to keep looping (paused while that tab isn't visible)
-let designsAnimationActive = false;
-
-// element toggle function
-const elementToggleFunc = function (elem) { elem.classList.toggle("active"); }
-
-
-
-// sidebar variables
-const sidebar = document.querySelector("[data-sidebar]");
-const sidebarBtn = document.querySelector("[data-sidebar-btn]");
-
-// sidebar toggle functionality for mobile
-sidebarBtn.addEventListener("click", function () { elementToggleFunc(sidebar); });
-
-
-
-// testimonials variables
-const testimonialsItem = document.querySelectorAll("[data-testimonials-item]");
-const modalContainer = document.querySelector("[data-modal-container]");
-const modalCloseBtn = document.querySelector("[data-modal-close-btn]");
-const overlay = document.querySelector("[data-overlay]");
-
-// modal variable
-const modalImg = document.querySelector("[data-modal-img]");
-const modalTitle = document.querySelector("[data-modal-title]");
-const modalText = document.querySelector("[data-modal-text]");
-
-// modal toggle function
-const testimonialsModalFunc = function () {
-  modalContainer.classList.toggle("active");
-  overlay.classList.toggle("active");
-}
-
-// add click event to all modal items
-for (let i = 0; i < testimonialsItem.length; i++) {
-
-  testimonialsItem[i].addEventListener("click", function () {
-
-    modalImg.src = this.querySelector("[data-testimonials-avatar]").src;
-    modalImg.alt = this.querySelector("[data-testimonials-avatar]").alt;
-    modalTitle.innerHTML = this.querySelector("[data-testimonials-title]").innerHTML;
-    modalText.innerHTML = this.querySelector("[data-testimonials-text]").innerHTML;
-
-    testimonialsModalFunc();
-
-  });
-
-}
-
-// add click event to modal close button
-modalCloseBtn.addEventListener("click", testimonialsModalFunc);
-overlay.addEventListener("click", testimonialsModalFunc);
-
-
-
-// custom select variables
-const select = document.querySelector("[data-select]");
-const selectItems = document.querySelectorAll("[data-select-item]");
-const selectValue = document.querySelector("[data-selecct-value]");
-const filterBtn = document.querySelectorAll("[data-filter-btn]");
-
-select.addEventListener("click", function () { elementToggleFunc(this); });
-
-// add event in all select items
-for (let i = 0; i < selectItems.length; i++) {
-  selectItems[i].addEventListener("click", function () {
-
-    let selectedValue = this.innerText.toLowerCase();
-    selectValue.innerText = this.innerText;
-    elementToggleFunc(select);
-    filterFunc(selectedValue);
-
+// Contacts panel (phones and tablets)
+// ------------------------------------------------------------------
+const sidebar = $('[data-sidebar]');
+const sidebarBtn = $('[data-sidebar-btn]');
+if (sidebar && sidebarBtn) {
+  sidebarBtn.setAttribute('aria-expanded', 'false');
+  sidebarBtn.setAttribute('aria-label', 'Contacts');
+  sidebarBtn.addEventListener('click', () => {
+    sidebarBtn.setAttribute('aria-expanded', String(sidebar.classList.toggle('active')));
   });
 }
 
-// filter variables
-const filterItems = document.querySelectorAll("[data-filter-item]");
-
-const filterFunc = function (selectedValue) {
-
-  for (let i = 0; i < filterItems.length; i++) {
-
-    if (selectedValue === "all") {
-      filterItems[i].classList.add("active");
-    } else if (selectedValue === filterItems[i].dataset.category) {
-      filterItems[i].classList.add("active");
-    } else {
-      filterItems[i].classList.remove("active");
+// ------------------------------------------------------------------
+// Video clips: download and play only when they come into view
+// ------------------------------------------------------------------
+const clips = $$('video[data-clip]');
+if (calm || !('IntersectionObserver' in window)) {
+  clips.forEach((clip) => { clip.controls = true; });
+} else {
+  const watcher = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      if (isIntersecting) target.play().catch(() => { target.controls = true; });
+      else target.pause();
     }
-
-  }
-
+  }, { rootMargin: '150px 0px' });
+  clips.forEach((clip) => watcher.observe(clip));
 }
 
-// add event in all filter button items for large screen
-let lastClickedBtn = filterBtn[0];
+// ------------------------------------------------------------------
+// Detail window for the journey and certification cards
+// ------------------------------------------------------------------
+const modal = $('[data-modal-container]');
+if (modal) {
+  const overlay = $('[data-overlay]');
+  const closeBtn = $('[data-modal-close-btn]');
+  const modalImg = $('[data-modal-img]');
+  let opener = null;
 
-for (let i = 0; i < filterBtn.length; i++) {
+  const setOpen = (open) => {
+    modal.classList.toggle('active', open);
+    overlay.classList.toggle('active', open);
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+    if (open) closeBtn.focus({ preventScroll: true });
+    else if (opener) opener.focus({ preventScroll: true });
+  };
 
-  filterBtn[i].addEventListener("click", function () {
-
-    let selectedValue = this.innerText.toLowerCase();
-    selectValue.innerText = this.innerText;
-    filterFunc(selectedValue);
-
-    lastClickedBtn.classList.remove("active");
-    this.classList.add("active");
-    lastClickedBtn = this;
-
-  });
-
-}
-
-
-
-// contact form variables
-const form = document.querySelector("[data-form]");
-const formInputs = document.querySelectorAll("[data-form-input]");
-const formBtn = document.querySelector("[data-form-btn]");
-
-// add event to all form input field
-for (let i = 0; i < formInputs.length; i++) {
-  formInputs[i].addEventListener("input", function () {
-
-    // check form validation
-    if (form.checkValidity()) {
-      formBtn.removeAttribute("disabled");
-    } else {
-      formBtn.setAttribute("disabled", "");
-    }
-
-  });
-}
-
-
-
-// page navigation variables
-const navigationLinks = document.querySelectorAll("[data-nav-link]");
-const pages = document.querySelectorAll("[data-page]");
-
-// Activate a tab by its page name (matches the data-page attribute, lowercase).
-// Called both by nav-link clicks and by the on-load URL-hash check so a link
-// like index.html#projects opens straight to the Projects tab.
-function activatePage(pageName) {
-  pageName = (pageName || "").toLowerCase();
-
-  // show the matching page, hide the rest
-  for (let i = 0; i < pages.length; i++) {
-    if (pageName === pages[i].dataset.page) {
-      pages[i].classList.add("active");
-      window.scrollTo(0, 0);
-    } else {
-      pages[i].classList.remove("active");
-    }
-  }
-
-  // highlight the matching nav link — use data-en for matching, not innerHTML,
-  // because innerHTML is swapped to Japanese text in Japanese mode
-  for (let i = 0; i < navigationLinks.length; i++) {
-    const linkName = (navigationLinks[i].dataset.en || navigationLinks[i].innerHTML).toLowerCase();
-    if (linkName === pageName) {
-      navigationLinks[i].classList.add("active");
-    } else {
-      navigationLinks[i].classList.remove("active");
-    }
-  }
-
-  // lazy-load any PDF/Map iframe inside the page being shown,
-  // so it isn't fetched until the visitor actually opens that tab
-  const shownPage = document.querySelector(`[data-page="${pageName}"]`);
-  if (shownPage) {
-    const lazyIframe = shownPage.querySelector("iframe[data-src]");
-    if (lazyIframe) {
-      // use data-active-src if the language switcher has set it, otherwise data-src
-      const src = lazyIframe.dataset.activeSrc || lazyIframe.dataset.src;
-      lazyIframe.src = src;
-      lazyIframe.removeAttribute("data-src");
-    }
-  }
-
-  // only run the Designs-tab frame animations while that tab is visible,
-  // instead of letting them loop forever in the background
-  designsAnimationActive = (pageName === "designs");
-  // pause/play all Designs-tab video elements when switching tabs
-  ["rolling-bidet", "rolling-faucethead", "rolling-lixil", "rolling-ozone"].forEach((id) => {
-    const vid = document.getElementById(id);
-    if (vid) designsAnimationActive ? vid.play() : vid.pause();
-  });
-}
-
-// add event to all nav link
-for (let i = 0; i < navigationLinks.length; i++) {
-  navigationLinks[i].addEventListener("click", function () {
-    // use data-en to get the page name reliably regardless of current language
-    activatePage(this.dataset.en || this.innerHTML);
-  });
-}
-
-// on load, open the tab named in the URL hash (e.g. index.html#projects),
-// so returning from a project page lands on Projects instead of About
-window.addEventListener("DOMContentLoaded", function () {
-  const hash = window.location.hash.replace("#", "");
-  if (hash) activatePage(hash);
-});
-
-// Update the last-updated / page-visit counter — only present on the homepage footer
-const lastUpdatedEl = document.getElementById("last-updated");
-const pageVisitsEl = document.getElementById("page-visits");
-
-if (lastUpdatedEl) {
-  const lastUpdatedDate = new Date(document.lastModified);
-  lastUpdatedEl.textContent = lastUpdatedDate.toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
-}
-
-if (pageVisitsEl) {
-  import("https://www.gstatic.com/firebasejs/9.17.2/firebase-app.js").then(({ initializeApp }) => {
-    Promise.all([
-      import("https://www.gstatic.com/firebasejs/9.17.2/firebase-database.js"),
-      import("https://www.gstatic.com/firebasejs/9.17.2/firebase-auth.js"),
-    ]).then(([{ getDatabase, ref, onValue, runTransaction }, { getAuth, signInAnonymously, onAuthStateChanged }]) => {
-
-      const firebaseConfig = {
-        apiKey: "AIzaSyAwwHXb-pxsnioCe-OpxnL_QD7W2VugesM",
-        authDomain: "page-visits-counter.firebaseapp.com",
-        databaseURL: "https://page-visits-counter-default-rtdb.asia-southeast1.firebasedatabase.app",
-        projectId: "page-visits-counter",
-        storageBucket: "page-visits-counter.firebasestorage.app",
-        messagingSenderId: "233814066051",
-        appId: "1:233814066051:web:3c14bebd5901723f6cacb6",
-      };
-
-      const app = initializeApp(firebaseConfig);
-      const database = getDatabase(app);
-      const auth = getAuth();
-
-      signInAnonymously(auth).catch((error) => {
-        console.error("Authentication error:", error);
-      });
-
-      onAuthStateChanged(auth, (user) => {
-        if (user) {
-          const visitRef = ref(database, "pageVisits");
-
-          runTransaction(visitRef, (currentVisits) => (currentVisits || 0) + 1);
-
-          onValue(visitRef, (snapshot) => {
-            pageVisitsEl.textContent = snapshot.val() || 0;
-          });
-        }
-      });
-
+  for (const card of $$('[data-testimonials-item]')) {
+    const show = () => {
+      const picture = $('[data-testimonials-avatar]', card);
+      modalImg.removeAttribute('srcset');
+      modalImg.src = picture.currentSrc || picture.src;
+      modalImg.alt = picture.alt;
+      $('[data-modal-title]').innerHTML = $('[data-testimonials-title]', card).innerHTML;
+      $('[data-modal-text]').innerHTML = $('[data-testimonials-text]', card).innerHTML;
+      opener = card;
+      setOpen(true);
+    };
+    card.addEventListener('click', show);
+    card.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); show(); }
     });
+  }
+
+  closeBtn.addEventListener('click', () => setOpen(false));
+  overlay.addEventListener('click', () => setOpen(false));
+  document.addEventListener('keydown', (event) => {
+    if (!modal.classList.contains('active')) return;
+    if (event.key === 'Escape') setOpen(false);
+    if (event.key === 'Tab') { event.preventDefault(); closeBtn.focus(); }
   });
+}
+
+// ------------------------------------------------------------------
+// Project filters: buttons on large screens, a dropdown on small ones
+// ------------------------------------------------------------------
+const select = $('[data-select]');
+if (select) {
+  const value = $('[data-select-value]');
+  const buttons = $$('[data-filter-btn]');
+
+  const filter = (source) => {
+    const wanted = source.dataset.filter;
+    for (const item of $$('[data-filter-item][data-category]')) {
+      if (item.closest('[data-page="projects"]')) {
+        item.classList.toggle('active', wanted === 'all' || wanted === item.dataset.category);
+      }
+    }
+    buttons.forEach((btn) => btn.classList.toggle('active', btn.dataset.filter === wanted));
+    value.dataset.en = source.dataset.en;
+    value.dataset.ja = source.dataset.ja;
+    value.textContent = isJa() ? source.dataset.ja : source.dataset.en;
+  };
+
+  const setMenu = (open) => {
+    select.classList.toggle('active', open);
+    select.setAttribute('aria-expanded', String(open));
+  };
+  setMenu(false);
+  select.addEventListener('click', () => setMenu(!select.classList.contains('active')));
+  document.addEventListener('click', (event) => { if (!event.target.closest('.filter-select-box')) setMenu(false); });
+  buttons.forEach((btn) => btn.addEventListener('click', () => filter(btn)));
+  $$('[data-select-item]').forEach((btn) => btn.addEventListener('click', () => { filter(btn); setMenu(false); }));
+}
+
+// ------------------------------------------------------------------
+// Tabs. Each tab has its own address (#projects), so links can be shared
+// and the browser's Back button moves between tabs.
+// ------------------------------------------------------------------
+const pages = $$('[data-page]');
+if (pages.length > 1) {
+  const links = $$('button[data-nav-link]');
+  const nameOf = (link) => link.dataset.en.toLowerCase();
+
+  const showPage = (name) => {
+    for (const page of pages) page.classList.toggle('active', page.dataset.page === name);
+    for (const link of links) {
+      const current = nameOf(link) === name;
+      link.classList.toggle('active', current);
+      if (current) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    }
+    // PDFs, the map and the Instagram feed load when their tab first opens
+    const frame = $(`[data-page="${name}"] iframe[data-src]`);
+    if (frame && !frame.hasAttribute('src')) frame.src = frame.dataset.activeSrc || frame.dataset.src;
+  };
+
+  const route = () => {
+    const hash = decodeURIComponent(location.hash.slice(1));
+    if (!hash || pages.some((page) => page.dataset.page === hash)) {
+      showPage(hash || 'about');
+      window.scrollTo(0, 0);
+      return;
+    }
+    // a link to a section inside a tab, such as #ozone-generator
+    const target = document.getElementById(hash);
+    const page = target && target.closest('[data-page]');
+    if (page) {
+      showPage(page.dataset.page);
+      target.scrollIntoView();
+    }
+  };
+
+  links.forEach((link) => link.addEventListener('click', () => {
+    if (location.hash.slice(1) === nameOf(link)) window.scrollTo(0, 0);
+    else location.hash = nameOf(link);
+  }));
+  window.addEventListener('hashchange', route);
+  route();
+}
+
+// ------------------------------------------------------------------
+// Contact form: sends in place, and falls back to a normal submit
+// ------------------------------------------------------------------
+const form = $('[data-form]');
+if (form) {
+  const status = $('[data-form-status]');
+  const button = $('[data-form-btn]');
+  const say = (en, ja) => { status.textContent = isJa() ? ja : en; };
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    button.disabled = true;
+    say('Sending…', '送信中…');
+    try {
+      const reply = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      if (!reply.ok) throw new Error(String(reply.status));
+      form.reset();
+      say('Thank you. Your message has been sent.', '送信しました。ありがとうございます。');
+    } catch {
+      say('That didn’t send. Please try again, or email me directly.', '送信できませんでした。もう一度お試しいただくか、メールでご連絡ください。');
+    }
+    button.disabled = false;
+  });
+}
+
+// ------------------------------------------------------------------
+// Footer: last update and visit counter (home page only)
+// ------------------------------------------------------------------
+const lastUpdated = $('#last-updated');
+if (lastUpdated) {
+  lastUpdated.textContent = new Date(document.lastModified).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+}
+
+async function countVisit(output) {
+  const base = 'https://www.gstatic.com/firebasejs/9.17.2/';
+  const [{ initializeApp }, { getDatabase, ref, onValue, runTransaction }, { getAuth, signInAnonymously, onAuthStateChanged }] = await Promise.all([
+    import(`${base}firebase-app.js`), import(`${base}firebase-database.js`), import(`${base}firebase-auth.js`),
+  ]);
+  const app = initializeApp({
+    apiKey: "AIzaSyAwwHXb-pxsnioCe-OpxnL_QD7W2VugesM",
+    authDomain: "page-visits-counter.firebaseapp.com",
+    databaseURL: "https://page-visits-counter-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "page-visits-counter",
+    storageBucket: "page-visits-counter.firebasestorage.app",
+    messagingSenderId: "233814066051",
+    appId: "1:233814066051:web:3c14bebd5901723f6cacb6",
+  });
+  const auth = getAuth(app);
+  onAuthStateChanged(auth, (user) => {
+    if (!user) return;
+    const visits = ref(getDatabase(app), 'pageVisits');
+    runTransaction(visits, (current) => (current || 0) + 1);
+    onValue(visits, (snapshot) => { output.textContent = snapshot.val() || 0; });
+  });
+  await signInAnonymously(auth);
+}
+
+// The counter is the heaviest script on the page, so it waits until everything else is done
+const pageVisits = $('#page-visits');
+if (pageVisits) {
+  const start = () => countVisit(pageVisits).catch(() => { pageVisits.textContent = '–'; });
+  window.addEventListener('load', () => ('requestIdleCallback' in window ? requestIdleCallback(start, { timeout: 4000 }) : setTimeout(start, 1500)));
 }
