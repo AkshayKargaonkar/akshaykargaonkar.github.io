@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Interpreter | Akshay Kargaonkar</title>
+  <meta name="description" content="Live Interpreter: an open source Chrome extension by Akshay Kargaonkar that captions and translates meetings live in 19 languages, and helps write replies in Japanese.">
+
+  <link rel="canonical" href="https://akshaykargaonkar.github.io/live-interpreter.html">
+  <meta name="theme-color" content="#121212">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Live Interpreter | Akshay Kargaonkar">
+  <meta property="og:description" content="Live Interpreter: an open source Chrome extension by Akshay Kargaonkar that captions and translates meetings live in 19 languages, and helps write replies in Japanese.">
+  <meta property="og:url" content="https://akshaykargaonkar.github.io/live-interpreter.html">
+  <meta property="og:image" content="https://akshaykargaonkar.github.io/assets/media/img/live-interpreter-og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" href="./assets/media/img/favicon.png">
+  <link rel="apple-touch-icon" href="./assets/media/img/apple-touch-icon.png">
+  <link rel="preload" href="./assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./assets/css/style.css?v=2">
+  <script src="./assets/js/script.js?v=2" defer></script>
+</head>
+
+<body>
+
+  <!-- Language toggle — fixed top-right corner -->
+  <button class="lang-toggle" id="lang-toggle" aria-label="Switch language">
+    <span class="lang-label-en">日本語</span>
+    <span class="lang-label-ja">English</span>
+  </button>
+
+<!--
+    - #MAIN
+  -->
+
+  <main>
+
+    <!--
+      - #SIDEBAR
+    -->
+
+    <aside class="sidebar" data-sidebar>
+
+      <div class="sidebar-info">
+
+        <figure class="avatar-box">
+          <img src="./assets/media/img/avatar-320.webp" srcset="./assets/media/img/avatar-160.webp 160w, ./assets/media/img/avatar-320.webp 320w" sizes="150px" width="150" height="150" alt="Akshay Kargaonkar" fetchpriority="high">
+        </figure>
+
+        <div class="info-content">
+          <h1 class="name" title="Akshay Kargaonkar" data-en="Akshay Kargaonkar" data-ja="カルガオンカル アクシャイ">Akshay Kargaonkar</h1>
+
+          <p class="title" data-en="Product Development Engineer" data-ja="製品開発エンジニア">Product Development Engineer</p>
+        </div>
+
+        <button class="info_more-btn" data-sidebar-btn>
+          <span data-en="Show Contacts" data-ja="連絡先を表示">Show Contacts</span>
+
+          <ion-icon><svg aria-hidden="true" viewBox="0 0 512 512"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="48" d="M112 184l144 144 144-144"/></svg></ion-icon>
+        </button>
+
+      </div>
+
+      <div class="sidebar-info_more">
+
+        <div class="separator"></div>
+
+        <ul class="contacts-list">
+
+          <li class="contact-item">
+
+            <div class="icon-box">
+              <ion-icon><svg aria-hidden="true" viewBox="0 0 512 512"><rect x="48" y="96" width="416" height="320" rx="40" ry="40" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--ionicon-stroke-width,32px)"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--ionicon-stroke-width,32px)" d="M112 160l144 112 144-112"/></svg></ion-icon>
+            </div>
+
+            <div class="contact-info">
+              <p class="contact-title" data-en="Email" data-ja="メール">Email</p>
+
+              <a href="mailto:ak2603kargaonkar@gmail.com" class="contact-link" title="ak2603kargaonkar@gmail.com">ak2603kargaonkar@gmail.com</a>
+            </div>
+
+          </li>
+
+          <li class="contact-item">
+
+            <div class="icon-box">
+              <ion-icon><svg aria-hidden="true" viewBox="0 0 512 512"><rect x="128" y="16" width="256" height="480" rx="48" ry="48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--ionicon-stroke-width,32px)"/><path d="M176 16h24a8 8 0 018 8h0a16 16 0 0016 16h64a16 16 0 0016-16h0a8 8 0 018-8h24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--ionicon-stroke-width,32px)"/></svg></ion-icon>
+            </div>
+
+            <div class="contact-info">
+              <p class="contact-title" data-en="Phone" data-ja="電話">Phone</p>
+
+              <a href="tel:+818020726419" class="contact-link">+81-80-2072-6419</a>
+            </div>
+
+          </li>
+
+          <li class="contact-item">
+
+            <div class="icon-box">
+              <ion-icon><svg aria-hidden="true" viewBox="0 0 512 512"><path d="M256 48c-79.5 0-144 61.39-144 137 0 87 96 224.87 131.25 272.49a15.77 15.77 0 0025.5 0C304 409.89 400 272.07 400 185c0-75.61-64.5-137-144-137z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--ionicon-stroke-width,32px)"/><circle cx="256" cy="192" r="48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--ionicon-stroke-width,32px)"/></svg></ion-icon>
+            </div>
+
+            <div class="contact-info">
+              <p class="contact-title" data-en="Location" data-ja="所在地">Location</p>
+
+              <address data-en="Tokyo, JAPAN" data-ja="東京都、日本">Tokyo, JAPAN</address>
+            </div>
+
+          </li>
+
+        </ul>
+
+        <div class="separator"></div>
+
+       <ul class="social-list">
+
+  <li class="social-item">
+    <a href="https://www.linkedin.com/in/akshay-kargaonkar" aria-label="LinkedIn" class="social-link" target="_blank" rel="noopener noreferrer">
+      <ion-icon><svg aria-hidden="true" viewBox="0 0 512 512"><path d="M444.17 32H70.28C49.85 32 32 46.7 32 66.89v374.72C32 461.91 49.85 480 70.28 480h373.78c20.54 0 35.94-18.21 35.94-38.39V66.89C480.12 46.7 464.6 32 444.17 32zm-273.3 373.43h-64.18V205.88h64.18zM141 175.54h-.46c-20.54 0-33.84-15.29-33.84-34.43 0-19.49 13.65-34.42 34.65-34.42s33.85 14.82 34.31 34.42c-.01 19.14-13.31 34.43-34.66 34.43zm264.43 229.89h-64.18V296.32c0-26.14-9.34-44-32.56-44-17.74 0-28.24 12-32.91 23.69-1.75 4.2-2.22 9.92-2.22 15.76v113.66h-64.18V205.88h64.18v27.77c9.34-13.3 23.93-32.44 57.88-32.44 42.13 0 74 27.77 74 87.64z"/></svg></ion-icon>
+    </a>
+  </li>
+
+  <li class="social-item">
+    <a href="https://github.com/AkshayKargaonkar" aria-label="GitHub" class="social-link" target="_blank" rel="noopener noreferrer">
+      <ion-icon><svg aria-hidden="true" viewBox="0 0 512 512"><path d="M256 32C132.3 32 32 134.9 32 261.7c0 101.5 64.2 187.5 153.2 217.9a17.56 17.56 0 003.8.4c8.3 0 11.5-6.1 11.5-11.4 0-5.5-.2-19.9-.3-39.1a102.4 102.4 0 01-22.6 2.7c-43.1 0-52.9-33.5-52.9-33.5-10.2-26.5-24.9-33.6-24.9-33.6-19.5-13.7-.1-14.1 1.4-14.1h.1c22.5 2 34.3 23.8 34.3 23.8 11.2 19.6 26.2 25.1 39.6 25.1a63 63 0 0025.6-6c2-14.8 7.8-24.9 14.2-30.7-49.7-5.8-102-25.5-102-113.5 0-25.1 8.7-45.6 23-61.6-2.3-5.8-10-29.2 2.2-60.8a18.64 18.64 0 015-.5c8.1 0 26.4 3.1 56.6 24.1a208.21 208.21 0 01112.2 0c30.2-21 48.5-24.1 56.6-24.1a18.64 18.64 0 015 .5c12.2 31.6 4.5 55 2.2 60.8 14.3 16.1 23 36.6 23 61.6 0 88.2-52.4 107.6-102.3 113.3 8 7.1 15.2 21.1 15.2 42.5 0 30.7-.3 55.5-.3 63 0 5.4 3.1 11.5 11.4 11.5a19.35 19.35 0 004-.4C415.9 449.2 480 363.1 480 261.7 480 134.9 379.7 32 256 32z"/></svg></ion-icon>
+    </a>
+  </li>
+
+  <li class="social-item">
+    <a href="https://www.instagram.com/akshay.kargaonkar" aria-label="Instagram" class="social-link" target="_blank" rel="noopener noreferrer">
+      <ion-icon><svg aria-hidden="true" viewBox="0 0 512 512"><path d="M349.33 69.33a93.62 93.62 0 0193.34 93.34v186.66a93.62 93.62 0 01-93.34 93.34H162.67a93.62 93.62 0 01-93.34-93.34V162.67a93.62 93.62 0 0193.34-93.34h186.66m0-37.33H162.67C90.8 32 32 90.8 32 162.67v186.66C32 421.2 90.8 480 162.67 480h186.66C421.2 480 480 421.2 480 349.33V162.67C480 90.8 421.2 32 349.33 32z"/><path d="M377.33 162.67a28 28 0 1128-28 27.94 27.94 0 01-28 28zM256 181.33A74.67 74.67 0 11181.33 256 74.75 74.75 0 01256 181.33m0-37.33a112 112 0 10112 112 112 112 0 00-112-112z"/></svg></ion-icon>
+    </a>
+  </li>
+
+</ul>
+
+      </div>
+
+    </aside>
+
+<!--
+      - #main-content
+    -->
+
+    <div class="main-content">
+
+      <!--
+        - #NAVBAR
+      -->
+
+      <nav class="navbar">
+
+        <ul class="navbar-list">
+
+          <li class="navbar-item">
+            <a href="./index.html#projects" class="navbar-link active" data-nav-link data-en="Main Menu" data-ja="メインメニュー">Main Menu</a>
+          </li>
+
+        </ul>
+
+      </nav>
+
+      <!--
+        - #CONTENT
+      -->
+
+      <article class="about  active" data-page="about">
+
+        <header>
+          <h2 class="h2 article-title" data-en="Live Interpreter: Captions and Translation in 19 Languages" data-ja="Live Interpreter：19言語対応のリアルタイム字幕・翻訳">Live Interpreter: Captions and Translation in 19 Languages</h2>
+        </header>
+        <ul class="design-skills">
+        <li data-en="Chrome Extension" data-ja="Chrome拡張機能">Chrome Extension</li>
+        <li data-en="JavaScript" data-ja="JavaScript">JavaScript</li>
+        <li data-en="Gemini API" data-ja="Gemini API">Gemini API</li>
+        <li data-en="Speech Recognition" data-ja="音声認識">Speech Recognition</li>
+        <li data-en="Open Source" data-ja="オープンソース">Open Source</li>
+        </ul>
+
+        <figure class="project-img">
+          <video controls playsinline preload="none" width="1280" height="720" poster="./assets/media/video/live-interpreter-promo.webp" aria-label="Overview video of the Live Interpreter Chrome extension" style="width: 100%; border-radius: 15px;">
+  <source src="./assets/media/video/live-interpreter-promo.av1.mp4" type='video/mp4; codecs="av01.0.05M.08, mp4a.40.2"'>
+  <source src="./assets/media/video/live-interpreter-promo.mp4" type='video/mp4; codecs="avc1.64001f, mp4a.40.2"'>
+</video>
+        </figure>
+
+        <section class="about-text">
+
+          <p style="margin-bottom: 12px; "
+             data-en="Live Interpreter is a Chrome extension that captions and translates speech as people talk. It works with meetings, calls and videos in 19 languages, and it can turn my English into Japanese while I type. It is free and open source."
+             data-ja="Live Interpreterは、話している内容をその場で字幕にして翻訳するChrome拡張機能です。会議、通話、動画に使え、19言語に対応しています。英語で入力すると日本語訳を提案する機能もあります。無料のオープンソースです。">
+            Live Interpreter is a Chrome extension that captions and translates speech as people talk. It works with meetings, calls and videos in 19 languages, and it can turn my English into Japanese while I type. It is free and open source.
+          </p>
+
+          <p style="margin-bottom: 30px; "
+             data-en="The meeting, chat messages and translations in the video and images are demo content."
+             data-ja="動画と画像に出てくる会議、チャット、翻訳はデモ用の内容です。">
+            The meeting, chat messages and translations in the video and images are demo content.
+          </p>
+
+          <h3 class="h3" style="margin-top: 40px; margin-bottom: 15px;" data-en="Motivation" data-ja="制作のきっかけ">Motivation</h3>
+
+          <p style="margin-bottom: 30px; "
+             data-en="I live and work in Japan, where meetings and messages are often in Japanese. I wanted captions I could follow while people were still talking, and a quicker way to write back. I also wanted both in the browser I already have open, not in another app."
+             data-ja="私は日本で暮らし、働いています。会議もメッセージも日本語のことがよくあります。相手が話している間に追える字幕と、もっと早く返信できる方法が欲しいと思いました。しかも別のアプリではなく、いつも開いているブラウザの中で使いたかったのです。">
+            I live and work in Japan, where meetings and messages are often in Japanese. I wanted captions I could follow while people were still talking, and a quicker way to write back. I also wanted both in the browser I already have open, not in another app.
+          </p>
+
+          <h3 class="h3" style="margin-top: 40px; margin-bottom: 15px;" data-en="Live translation in the side bar" data-ja="サイドバーでのリアルタイム翻訳">Live translation in the side bar</h3>
+
+          <p style="margin-bottom: 30px; "
+             data-en="Each line appears in the side panel while it is being spoken. The original text comes first, with the translation underneath. The language is detected automatically, so people can speak different languages in the same meeting. If I close the panel, the captions float over the page instead."
+             data-ja="話している途中から、サイドパネルに1行ずつ表示されます。上に原文、下に翻訳が出ます。言語は自動で判別されるので、同じ会議で違う言語を話しても大丈夫です。パネルを閉じると、字幕はページの上に表示されます。">
+            Each line appears in the side panel while it is being spoken. The original text comes first, with the translation underneath. The language is detected automatically, so people can speak different languages in the same meeting. If I close the panel, the captions float over the page instead.
+          </p>
+
+          <figure class="project-img">
+            <img src="./assets/media/img/live-interpreter-sidebar-960.webp" srcset="./assets/media/img/live-interpreter-sidebar-480.webp 480w, ./assets/media/img/live-interpreter-sidebar-960.webp 960w, ./assets/media/img/live-interpreter-sidebar-1600.webp 1600w" sizes="(min-width: 1250px) 840px, (min-width: 1024px) 890px, (min-width: 768px) 640px, 92vw" width="1600" height="900" alt="Side panel showing Japanese, Chinese, Spanish and Hindi speech translated into English" loading="lazy" decoding="async">
+          </figure>
+
+          <h3 class="h3" style="margin-top: 40px; margin-bottom: 15px;" data-en="Mic, internal audio, or both" data-ja="マイク、内部音声、または両方">Mic, internal audio, or both</h3>
+
+          <p style="margin-bottom: 30px; "
+             data-en="There are three audio sources. The microphone is for in-person meetings. Internal audio captures whatever the browser tab is playing, such as an online meeting or a video. Using both together covers a call from both sides."
+             data-ja="音声の入力は3種類から選べます。マイクは対面の会議用です。内部音声は、オンライン会議や動画など、ブラウザのタブで再生されている音を取り込みます。両方を同時に使えば、通話の自分と相手の声をどちらも字幕にできます。">
+            There are three audio sources. The microphone is for in-person meetings. Internal audio captures whatever the browser tab is playing, such as an online meeting or a video. Using both together covers a call from both sides.
+          </p>
+
+          <figure class="project-img">
+            <img src="./assets/media/img/live-interpreter-audio-960.webp" srcset="./assets/media/img/live-interpreter-audio-480.webp 480w, ./assets/media/img/live-interpreter-audio-960.webp 960w, ./assets/media/img/live-interpreter-audio-1600.webp 1600w" sizes="(min-width: 1250px) 840px, (min-width: 1024px) 890px, (min-width: 768px) 640px, 92vw" width="1600" height="900" alt="Three audio options: microphone, internal audio, and both together" loading="lazy" decoding="async">
+          </figure>
+
+          <h3 class="h3" style="margin-top: 40px; margin-bottom: 15px;" data-en="Replying in Japanese" data-ja="日本語での返信">Replying in Japanese</h3>
+
+          <p style="margin-bottom: 30px; "
+             data-en="In a text box, such as Slack in the browser, I type in English and pause for two seconds. A Japanese version appears next to the box, with a translation back into English so I can check the meaning. A slider changes the tone from casual to formal. Nothing is sent until I send it myself."
+             data-ja="ブラウザ版Slackなどの入力欄に英語で書いて2秒止まると、すぐそばに日本語訳が表示されます。意味を確認できるように、英語への逆翻訳も付きます。スライダーで、カジュアルから敬語まで口調を変えられます。自分で送信するまで、何も送られません。">
+            In a text box, such as Slack in the browser, I type in English and pause for two seconds. A Japanese version appears next to the box, with a translation back into English so I can check the meaning. A slider changes the tone from casual to formal. Nothing is sent until I send it myself.
+          </p>
+
+          <figure class="project-img">
+            <img src="./assets/media/img/live-interpreter-tone-960.webp" srcset="./assets/media/img/live-interpreter-tone-480.webp 480w, ./assets/media/img/live-interpreter-tone-960.webp 960w, ./assets/media/img/live-interpreter-tone-1600.webp 1600w" sizes="(min-width: 1250px) 840px, (min-width: 1024px) 890px, (min-width: 768px) 640px, 92vw" width="1600" height="900" alt="Suggestion card with a tone slider from casual to formal Japanese" loading="lazy" decoding="async">
+          </figure>
+
+          <h3 class="h3" style="margin-top: 40px; margin-bottom: 15px;" data-en="Meeting notes" data-ja="会議メモ">Meeting notes</h3>
+
+          <p style="margin-bottom: 30px; "
+             data-en="After a meeting, the extension labels who said what and writes a summary with decisions, action items and open questions. The notes can be sent to me as a Slack message."
+             data-ja="会議が終わると、発言を話者ごとに分け、決定事項、アクションアイテム、未解決の質問をまとめた要約を作ります。メモはSlackのメッセージとして受け取れます。">
+            After a meeting, the extension labels who said what and writes a summary with decisions, action items and open questions. The notes can be sent to me as a Slack message.
+          </p>
+
+          <figure class="project-img">
+            <img src="./assets/media/img/live-interpreter-notes-960.webp" srcset="./assets/media/img/live-interpreter-notes-480.webp 480w, ./assets/media/img/live-interpreter-notes-960.webp 960w, ./assets/media/img/live-interpreter-notes-1600.webp 1600w" sizes="(min-width: 1250px) 840px, (min-width: 1024px) 890px, (min-width: 768px) 640px, 92vw" width="1600" height="900" alt="Meeting notes delivered as a Slack message" loading="lazy" decoding="async">
+          </figure>
+
+          <h3 class="h3" style="margin-top: 40px; margin-bottom: 15px;" data-en="How it works" data-ja="仕組み">How it works</h3>
+
+          <p style="margin-bottom: 30px; "
+             data-en="Audio is streamed to Google&#x27;s Gemini Live API, which returns the text while people are still speaking. By default, Chrome&#x27;s built-in translator then translates it on the computer. A live session is limited to 10 minutes, so the extension opens a new one every 9 minutes and hands the audio over. It can use up to three API keys, and switches when one reaches its daily limit."
+             data-ja="音声はGoogleのGemini Live APIに送られ、話している途中から文字になって返ってきます。標準の設定では、その文字をChrome内蔵の翻訳機能がパソコン上で翻訳します。1回のライブ接続は10分までなので、9分ごとに新しい接続を開いて音声を引き継ぎます。APIキーは3つまで登録でき、1つが1日の上限に達すると次のキーに切り替わります。">
+            Audio is streamed to Google&#x27;s Gemini Live API, which returns the text while people are still speaking. By default, Chrome&#x27;s built-in translator then translates it on the computer. A live session is limited to 10 minutes, so the extension opens a new one every 9 minutes and hands the audio over. It can use up to three API keys, and switches when one reaches its daily limit.
+          </p>
+
+          <p style="margin-bottom: 30px; "
+             data-en="Because audio goes to Gemini, people should be told before they are recorded. Google may use free tier data to improve its products, so the free tier is not suitable for confidential meetings."
+             data-ja="音声はGeminiに送られるため、録音する前に参加者へ伝える必要があります。無料枠のデータはGoogleの製品改善に使われることがあるので、機密の会議には向きません。">
+            Because audio goes to Gemini, people should be told before they are recorded. Google may use free tier data to improve its products, so the free tier is not suitable for confidential meetings.
+          </p>
+
+          <h3 class="h3" style="margin-top: 40px; margin-bottom: 15px;" data-en="Try it" data-ja="使ってみる">Try it</h3>
+
+          <p style="margin-bottom: 20px; "
+             data-en="The code, install guide and privacy notes are on GitHub. Download the ZIP, load it in Chrome, and add your own Gemini API key."
+             data-ja="コード、インストール手順、プライバシーの説明はGitHubにあります。ZIPをダウンロードしてChromeに読み込み、自分のGemini APIキーを追加すれば使えます。">
+            The code, install guide and privacy notes are on GitHub. Download the ZIP, load it in Chrome, and add your own Gemini API key.
+          </p>
+
+          <a href="https://github.com/AkshayKargaonkar/Live-Interpreter" target="_blank" rel="noopener noreferrer" class="reddit-link-card">
+            <div class="reddit-link-card-icon" style="color: var(--orange-yellow-crayola);">
+              <ion-icon><svg aria-hidden="true" viewBox="0 0 512 512"><path d="M256 32C132.3 32 32 134.9 32 261.7c0 101.5 64.2 187.5 153.2 217.9a17.56 17.56 0 003.8.4c8.3 0 11.5-6.1 11.5-11.4 0-5.5-.2-19.9-.3-39.1a102.4 102.4 0 01-22.6 2.7c-43.1 0-52.9-33.5-52.9-33.5-10.2-26.5-24.9-33.6-24.9-33.6-19.5-13.7-.1-14.1 1.4-14.1h.1c22.5 2 34.3 23.8 34.3 23.8 11.2 19.6 26.2 25.1 39.6 25.1a63 63 0 0025.6-6c2-14.8 7.8-24.9 14.2-30.7-49.7-5.8-102-25.5-102-113.5 0-25.1 8.7-45.6 23-61.6-2.3-5.8-10-29.2 2.2-60.8a18.64 18.64 0 015-.5c8.1 0 26.4 3.1 56.6 24.1a208.21 208.21 0 01112.2 0c30.2-21 48.5-24.1 56.6-24.1a18.64 18.64 0 015 .5c12.2 31.6 4.5 55 2.2 60.8 14.3 16.1 23 36.6 23 61.6 0 88.2-52.4 107.6-102.3 113.3 8 7.1 15.2 21.1 15.2 42.5 0 30.7-.3 55.5-.3 63 0 5.4 3.1 11.5 11.4 11.5a19.35 19.35 0 004-.4C415.9 449.2 480 363.1 480 261.7 480 134.9 379.7 32 256 32z"/></svg></ion-icon>
+            </div>
+            <div class="reddit-link-card-text">
+              <p class="reddit-link-card-title">AkshayKargaonkar/Live-Interpreter</p>
+              <p class="reddit-link-card-meta" data-en="GitHub · download, install guide and source code (MIT)" data-ja="GitHub · ダウンロード、インストール手順、ソースコード（MIT）">GitHub &middot; download, install guide and source code (MIT)</p>
+            </div>
+            <ion-icon class="reddit-link-card-arrow"><svg aria-hidden="true" viewBox="0 0 512 512"><path d="M384 224v184a40 40 0 01-40 40H104a40 40 0 01-40-40V168a40 40 0 0140-40h167.48M336 64h112v112M224 288L440 72" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--ionicon-stroke-width,32px)"/></svg></ion-icon>
+          </a>
+
+        </section>
+
+      </article>
+
+    </div>
+
+  </main>
+
+</body>
+
+</html>
