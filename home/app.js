@@ -133,7 +133,7 @@ async function boot(){
  shadows();world=W;grid(R);pantry(false);probes();probes();resize();place(START);
  for(const i of['places','plan','map','joy','nav'])$(i).hidden=false;hint();drawPlan();requestAnimationFrame(frame);
  $('load').style.opacity=0;setTimeout(()=>$('load').remove(),900);
- window.__walk={DO,pantry,step:pantryStep,walkTo,mv(b){moving=b},reset(){accN=0},THREE,scene,camera,pl,U,renderer,PROBES,post,draw,get N(){return accN},still,FAN,expo:()=>ex,H,show,setHour,eyes(x,z,f){ex=EXP[zoneAt(x,z,f)]}};document.documentElement.dataset.ready=1}
+ window.__walk={keys,sim:motion,spots:()=>[...G.values()],DO,pantry,step:pantryStep,walkTo,mv(b){moving=b},reset(){accN=0},THREE,scene,camera,pl,U,renderer,PROBES,post,draw,get N(){return accN},still,FAN,expo:()=>ex,H,show,setHour,eyes(x,z,f){ex=EXP[zoneAt(x,z,f)]}};document.documentElement.dataset.ready=1}
 
 // ---------- sun shadow maps, drawn once ----------
 let SC=null;function shadows(){const sc=SC?.sc||new THREE.Scene();sc.matrixWorldAutoUpdate=false;const L=SC?.L||casters.map(([o,s])=>{const c=o.isInstancedMesh?Object.assign(new THREE.InstancedMesh(o.geometry,depthMat(o.material),o.count),{instanceMatrix:o.instanceMatrix}):new THREE.Mesh(o.geometry,depthMat(o.material));c.matrixWorld.copy(o.matrixWorld);c.frustumCulled=false;c.userData.s=s;sc.add(c);return c});SC??={sc,L,rt:{}};
@@ -201,14 +201,16 @@ function zoneAt(x,z,f){if(f>11&&z>39.2)return'balcony';if(f<1.4&&x>32.8&&x<36.4&
 const pl={x:30,z:36,feet:1.5,yaw:0,pitch:0},keys={},joy={x:0,y:0,id:null},EYE=5.25;
 const inP=(x,z,p)=>{let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const[a,b]=p[i],[d,e]=p[j];if((b>z)!==(e>z)&&x<(d-a)*(z-b)/(e-b)+a)c=!c}return c};
 function surf(s,x,z){if(s.ramp){const[A,B,C]=s.ramp,u=[B[0]-A[0],B[1]-A[1]],v=[C[0]-A[0],C[1]-A[1]],d=[x-A[0],z-A[1]],a=(d[0]*u[0]+d[1]*u[1])/(u[0]**2+u[1]**2),b=(d[0]*v[0]+d[1]*v[1])/(v[0]**2+v[1]**2);return a<0||a>1||b<0||b>1?null:s.hA+(s.hB-s.hA)*b}if(!inP(x,z,s.poly))return null;for(const h of s.holes)if(x>h[0]&&x<h[2]&&z>h[1]&&z<h[3])return null;return s.y}
-function getH(x,z,f){let b=0;for(const s of world.walk){const h=surf(s,x,z);if(h!=null&&h<=f+1.75&&h>b)b=h}return b}
+function top1(x,z,f){let b=0;for(const s of world.walk){const h=surf(s,x,z);if(h!=null&&h<=f+1.75&&h>b)b=h}return b}
+// floor pieces can meet with a hairline between them (a stair's last step and the floor): never fall through one
+function getH(x,z,f){let b=top1(x,z,f);if(f-b>1.6)for(const[i,j]of[[.2,0],[-.2,0],[0,.2],[0,-.2]])b=Math.max(b,top1(x+i,z+j,f));return b}
 function block(){for(let it=0;it<3;it++)for(const[ax,az,bx,bz,r,y0,y1]of world.walls){if(y1<pl.feet+.45||y0>pl.feet+5.8)continue;const ex=bx-ax,ez=bz-az,l=ex*ex+ez*ez||1;let t=((pl.x-ax)*ex+(pl.z-az)*ez)/l;t=t<0?0:t>1?1:t;let dx=pl.x-ax-ex*t,dz=pl.z-az-ez*t;const d=Math.hypot(dx,dz),m=r+.7;if(d<m){if(d<1e-5){dx=-ez;dz=ex}const q=Math.hypot(dx,dz)||1;pl.x=ax+ex*t+dx/q*m;pl.z=az+ez*t+dz/q*m}}}
 // spots a visitor can stand on, half a foot apart: used to walk to a clicked point around the furniture
-const G=new Map(),gk=(x,z,u)=>Math.round(x*2)*1000+Math.round(z*2)+(u?1e6:0);
-function grid(R){for(const[x,z,h]of R){const k=gk(x,z,h>9);G.set(k,{x,h,z,k,n:[],pan:x>32.8&&x<36.6&&z<13&&z>9.8&&h<1})}for(const c of G.values())for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)if(i||j)for(const u of[0,1]){const o=G.get(gk(c.x+i/2,c.z+j/2,u));if(o&&Math.abs(o.h-c.h)<1.6)c.n.push(o)}}
+const G=new Map(),lv=h=>h>9?1:h>1.7?2:0,gk=(x,z,u)=>Math.round(x*2)*1000+Math.round(z*2)+u*1e6;
+function grid(R){for(const[x,z,h]of R){const k=gk(x,z,lv(h));G.set(k,{x,h,z,k,n:[],pan:x>32.8&&x<36.6&&z<13&&z>9.8&&h<1})}for(const c of G.values())for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)if(i||j)for(const u of[0,1,2]){const o=G.get(gk(c.x+i/2,c.z+j/2,u));if(o&&Math.abs(o.h-c.h)<1.6)c.n.push(o)}}
 function near(x,z,h){let b=null,d=1e9;for(const c of G.values()){if(inPan(c))continue;const e=(c.x-x)**2+(c.z-z)**2+((c.h-h)*1.5)**2;if(e<d){d=e;b=c}}return b&&d<9?b:null}
 function route(a,b){const D=new Map([[a,0]]),P=new Map(),open=[[0,a]],ho=c=>Math.hypot(c.x-b.x,c.z-b.z,c.h-b.h);while(open.length){let i=0;for(let j=1;j<open.length;j++)if(open[j][0]<open[i][0])i=j;const[,c]=open.splice(i,1)[0];if(c===b)break;for(const n of c.n){if(inPan(n))continue;const g=D.get(c)+Math.hypot(n.x-c.x,n.z-c.z)*(n.n.length<7?1.6:1);if(g<(D.get(n)??1e9)){D.set(n,g);P.set(n,c);open.push([g+ho(n),n])}}}if(!P.has(b)&&a!==b)return null;const r=[b];let c=b;while((c=P.get(c)))r.unshift(c);
- const o=[r[0]];let i=0;while(i<r.length-1){let j=Math.min(r.length-1,i+14);for(;j>i+1;j--){let ok=true;const n=Math.ceil(Math.hypot(r[j].x-r[i].x,r[j].z-r[i].z)*3);for(let k=1;k<n&&ok;k++){const t=k/n,q=[r[i].x+(r[j].x-r[i].x)*t,r[i].z+(r[j].z-r[i].z)*t];ok=G.has(gk(q[0],q[1],r[i].h>9))&&Math.abs(r[j].h-r[i].h)<.05}if(ok)break}i=j;o.push(r[i])}return o}
+ const o=[r[0]];let i=0;while(i<r.length-1){let j=Math.min(r.length-1,i+14);for(;j>i+1;j--){let ok=true;const n=Math.ceil(Math.hypot(r[j].x-r[i].x,r[j].z-r[i].z)*3);for(let k=1;k<n&&ok;k++){const t=k/n,q=[r[i].x+(r[j].x-r[i].x)*t,r[i].z+(r[j].z-r[i].z)*t];ok=G.has(gk(q[0],q[1],lv(r[i].h)))&&Math.abs(r[j].h-r[i].h)<.05}if(ok)break}i=j;o.push(r[i])}return o}
 let path=null,glide=null;
 function walkTo(x,z,h){const a=near(pl.x,pl.z,pl.feet),b=near(x,z,h);if(!a||!b)return false;const r=route(a,b);if(!r)return false;path={r,i:1};glide=null;return true}
 addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;keys[e.code]=1;if(/^(Arrow|Space)/.test(e.code)&&e.target===canvas||e.target===document.body)/Arrow|Space/.test(e.code)&&e.preventDefault();if(/Arrow|Key[WASD]/.test(e.code)){path=glide=null;hide()}});addEventListener('keyup',e=>{keys[e.code]=0});addEventListener('blur',()=>{for(const k in keys)keys[k]=0});
@@ -216,7 +218,7 @@ let look=null;canvas.addEventListener('pointerdown',e=>{look={id:e.pointerId,x:e
 canvas.addEventListener('pointermove',e=>{if(!look||e.pointerId!==look.id)return;if(Math.hypot(e.clientX-look.x0,e.clientY-look.y0)>6)look.drag=1;const k=coarse?.0052:.0034;pl.yaw+=(e.clientX-look.x)*k;pl.pitch=Math.max(-1.3,Math.min(1.35,pl.pitch+(e.clientY-look.y)*k));look.x=e.clientX;look.y=e.clientY;if(look.drag){glide=null;if(path)path.free=1;hide()}});
 canvas.addEventListener('pointerup',e=>{if(look?.id===e.pointerId){if(!look.drag&&performance.now()-look.t<500)tap(e.clientX,e.clientY);look=null}});canvas.addEventListener('pointercancel',()=>look=null);
 let zoom=1;canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.45,Math.min(1.12,zoom*Math.exp(e.deltaY*.0011)))},{passive:false});
-function tap(cx,cy){camera.clearViewOffset();camera.updateProjectionMatrix();const d=new V3(cx/innerWidth*2-1,1-cy/innerHeight*2,.5).unproject(camera).sub(camera.position).normalize();if(tapDoor(d))return hide();let y=pl.feet+EYE;for(let t=0;t<60;t+=.15){const x=pl.x+d.x*t,z=pl.z+d.z*t,yy=y+d.y*t,h=getH(x,z,yy+.2);if(h>.01&&yy<=h+.05){if(walkTo(x,z,h)){hide();mark(x,z,h)}return}}}
+function tap(cx,cy){camera.clearViewOffset();camera.updateProjectionMatrix();const d=new V3(cx/innerWidth*2-1,1-cy/innerHeight*2,.5).unproject(camera).sub(camera.position).normalize();if(tapDoor(d))return hide();const y=pl.feet+EYE,was=new Map();for(let t=0;t<60;t+=.1){const x=pl.x+d.x*t,z=pl.z+d.z*t,yy=y+d.y*t;let hit=0;for(const f of world.walk){const h=surf(f,x,z);if(h==null||h<.01){was.delete(f);continue}const g=yy-h,q=was.get(f);was.set(f,g);if(q===undefined?g<=0&&g>-1.2&&h<3:q>0&&g<=0)hit=Math.max(hit,h);else if(q<=0&&g>0)return}if(hit){if(walkTo(x,z,hit)){hide();mark(x,z,hit)}return}}}
 const RING=new THREE.Mesh(new THREE.RingGeometry(.13,.16,40).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:new THREE.Color(1.4,1.2,.9),transparent:true,opacity:0,depthWrite:false}));RING.renderOrder=5;scene.add(RING);
 function mark(x,z,h){RING.position.set(x*F,h*F+.012,z*F);RING.updateMatrixWorld(true);RING.material.opacity=.9}
 const J0=$('joy'),K0=J0.firstElementChild,jm=e=>{const r=J0.getBoundingClientRect();let x=(e.clientX-r.left-58)/44,y=(e.clientY-r.top-58)/44;const l=Math.hypot(x,y);if(l>1){x/=l;y/=l}joy.x=x;joy.y=-y;K0.style.transform=`translate(${x*35}px,${y*35}px)`};
@@ -237,12 +239,13 @@ function drawPlan(){const u=pl.feet>9?1:0,k=pc.width/(PS[2]-PS[0]),c=pc.getConte
 pc.addEventListener('click',e=>{const r=pc.getBoundingClientRect(),x=PS[0]+(e.clientX-r.left)/r.width*(PS[2]-PS[0]),z=PS[1]+(e.clientY-r.top)/r.height*(PS[3]-PS[1]);if(walkTo(x,z,pl.feet)){mark(x,z,getH(x,z,pl.feet));hide()}});
 // ---------- every frame ----------
 let last=0,slow=0,vf=0,vs=0,pt=0;
-function frame(ms){if(H.on){H.sleep=1;return}const dt=Math.min((ms-last)/1000||0,.05),raw=ms-last;last=ms;const turn=(to,k)=>{let d=to-pl.yaw;d=Math.atan2(Math.sin(d),Math.cos(d));pl.yaw+=d*Math.min(1,k)};
- const M=(f,s,sp)=>{const sy=Math.sin(pl.yaw),cy=Math.cos(pl.yaw),n=Math.max(1,Math.ceil(sp/.2));for(let i=0;i<n;i++){pl.x+=(-sy*f+cy*s)*sp/n;pl.z+=(-cy*f-sy*s)*sp/n;block()}};
+function motion(dt){const turn=(to,k)=>{let d=to-pl.yaw;d=Math.atan2(Math.sin(d),Math.cos(d));pl.yaw+=d*Math.min(1,k)};
+ const M=(f,s,sp)=>{const sy=Math.sin(pl.yaw),cy=Math.cos(pl.yaw),n=Math.max(1,Math.ceil(sp/.2));for(let i=0;i<n;i++){const X=pl.x,Z=pl.z,ok=()=>pl.feet-getH(pl.x,pl.z,pl.feet)<3,dx=(-sy*f+cy*s)*sp/n,dz=(-cy*f-sy*s)*sp/n;pl.x+=dx;pl.z+=dz;block();if(!ok()){pl.x=X+dx;pl.z=Z;block();if(!ok()){pl.x=X;pl.z=Z+dz;block();if(!ok()){pl.x=X;pl.z=Z}}}}};
  if(path){const p=path,t=p.r[p.i];if(!t){if(p.end&&!p.free){pl.x+=(p.end.x-pl.x)*dt*4;pl.z+=(p.end.z-pl.z)*dt*4;turn(p.end.yaw,dt*3.2);pl.pitch+=(p.end.pitch-pl.pitch)*dt*3.2;p.k=(p.k||0)+dt;if(p.k>1.7)path=null}else path=null}
   else{const dx=t.x-pl.x,dz=t.z-pl.z,d=Math.hypot(dx,dz);let rem=d;for(let i=p.i;i<p.r.length-1&&rem<9;i++)rem+=Math.hypot(p.r[i+1].x-p.r[i].x,p.r[i+1].z-p.r[i].z);p.v=Math.min((p.v||0)+dt*7,Math.min(p.end?7:5.2,1+rem*1.5));const st=Math.min(d,p.v*dt);if(d>1e-3){pl.x+=dx/d*st;pl.z+=dz/d*st}if(d<.28||st>=d)p.i++;if(!p.free&&rem>1.6&&p.end)turn(Math.atan2(-dx,-dz),dt*2.6)}}
  else{let f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)+joy.y,s=(keys.KeyD?1:0)-(keys.KeyA?1:0)+joy.x;pl.yaw+=((keys.ArrowLeft?1:0)-(keys.ArrowRight?1:0))*dt*1.6;const l=Math.hypot(f,s);if(l>1){f/=l;s/=l}const a=Math.min(1,dt*9);vf+=(f-vf)*a;vs+=(s-vs)*a;if(Math.abs(vf)+Math.abs(vs)>.004)M(vf,vs,(keys.ShiftLeft||keys.ShiftRight?8:4.4)*dt);else vf=vs=0}
- const h=getH(pl.x,pl.z,pl.feet);pl.feet=Math.abs(h-pl.feet)<.003?h:pl.feet+(h-pl.feet)*Math.min(1,dt*10);
+ const h=getH(pl.x,pl.z,pl.feet);pl.feet=Math.abs(h-pl.feet)<.003?h:pl.feet+(h-pl.feet)*Math.min(1,dt*10);}
+function frame(ms){if(H.on){H.sleep=1;return}const dt=Math.min((ms-last)/1000||0,.05),raw=ms-last;last=ms;motion(dt);
  camera.position.set(pl.x*F,(pl.feet+EYE)*F,pl.z*F);camera.rotation.set(pl.pitch,pl.yaw,0);camera.zoom+=(1/zoom-camera.zoom)*Math.min(1,dt*10);
  const te=EXP[zoneAt(pl.x,pl.z,pl.feet)]*DUSK;ex+=(te-ex)*Math.min(1,dt*1.6);if(RING.material.opacity>0)RING.material.opacity=Math.max(0,RING.material.opacity-dt*.7);
  const v=[pl.x,pl.z,pl.feet,pl.yaw+pl.pitch*7,camera.zoom];let mv=0;for(let i=0;i<5;i++){mv+=Math.abs(v[i]-lastV[i]);lastV[i]=v[i]}const dm=pantryStep(dt);moving=mv>2e-4||dm||RING.material.opacity>0;if(moving)accN=Math.min(accN,mv>9?0:dm?5:9);
@@ -263,14 +266,14 @@ async function show(m,f){ // walk | doll | edit | model (walking in the live hou
  H.busy=0;if(first)say('');const on=H.on;H.on=true;H.host.hidden=false;
  if((m==='edit')!==!!H.edit){hb('#editBtn').click();H.edit=m==='edit'}
  hb(`#modes [data-m=${m==='doll'?'doll':'walk'}]`).click();
- if(f!=null){hb(`#floors [data-f="${f}"]`).click();if(f===2&&m!=='doll')Object.assign(H.api.pl,{x:27.4,z:33.4,yaw:Math.atan2(-8.5,-9.5),pitch:-.08})}else if(!on&&m!=='doll')Object.assign(H.api.pl,{x:pl.x,z:pl.z,feet:pl.feet,yaw:pl.yaw,pitch:pl.pitch,vy:0});
+ if(f!=null){hb(`#floors [data-f="${f}"]`).click();}else if(!on&&m!=='doll')Object.assign(H.api.pl,{x:pl.x,z:pl.z,feet:pl.feet,yaw:pl.yaw,pitch:pl.pitch,vy:0});
  sun();softly();H.wake?.();H.wake=null;barUI()}
 function barUI(){const w=H.mode==='walk';document.documentElement.classList.toggle('live',!w);for(const b of document.querySelectorAll('#modes button'))b.setAttribute('aria-pressed',b.dataset.m===H.mode||(b.dataset.m==='walk'&&H.mode==='model'));if(coarse&&innerWidth<900&&!w)$('tools').classList.remove('open')}
 let sayT;function say(t,s=6){const n=$('say');n.textContent=t;n.hidden=!t;clearTimeout(sayT);if(t)sayT=setTimeout(()=>{n.hidden=true},s*1e3)}
 document.querySelectorAll('#modes button').forEach(b=>b.onclick=()=>show(b.dataset.m==='edit'&&H.mode==='edit'?'walk':b.dataset.m));
 const SPOT={'-1':'Front of the house',0:'Entrance',1:'Upstairs'};
 document.querySelectorAll('#floors button').forEach(b=>b.onclick=()=>{const f=+b.dataset.f;if(H.mode==='doll'||H.mode==='edit')return show(H.mode,f);
- if(f<2&&world){const k=VIEWS.findIndex(v=>v[0]===SPOT[f]);show('walk');go(k)}else{show('model',f);if(f>1)say('This floor isn’t in the detailed walk yet, so you see the simpler model.',7)}});
+ if(f<2&&world){const k=VIEWS.findIndex(v=>v[0]===SPOT[f]);show('walk');go(k)}else{show('model',f)}});
 // the sun's path. At 8:30 it stands exactly where the stored light was calculated; other hours tint and dim that light
 let hour=8.5,sunQ=0,DUSK=1;const clk=h=>Math.floor(h)+':'+String(Math.round(h%1*60)).padStart(2,'0'),sst=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
 function setHour(h){hour=h;const a=(h-6)/12*Math.PI,se=.668*Math.sin(a),d=sst(-.04,.2,se),warm=1-sst(.1,.4067,se),el=Math.asin(Math.max(.06,se)),x=-Math.sin(a)*.808,z=Math.cos(a),l=Math.hypot(x,z)||1;
