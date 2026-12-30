@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Our new home</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<style>
+:root{color-scheme:dark;--ink:#fbf4e8;--panel:rgba(34,25,18,.62);--on:#e9b77c}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#1d150f;color:var(--ink);font:15px/1.4 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+#load{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;background:#1d150f;transition:opacity .9s;z-index:5;text-align:center;padding:24px}
+#load h1{font-size:clamp(28px,5vw,46px);font-weight:500;margin:0;line-height:1.05}#load p{margin:0;opacity:.85}
+#bar{width:min(320px,70vw);height:3px;background:#4b392b;border-radius:2px;overflow:hidden}#bar i{display:block;height:100%;width:0;background:var(--on)}
+#fade{position:fixed;inset:0;background:#1d150f;opacity:0;transition:opacity .3s;pointer-events:none;z-index:2}
+details{position:fixed;top:14px;background:var(--panel);border-radius:16px;backdrop-filter:blur(14px);z-index:3}
+summary{list-style:none;cursor:pointer;padding:0 18px;min-height:44px;display:flex;align-items:center;border-radius:16px;user-select:none}summary::-webkit-details-marker{display:none}
+#places{left:14px}#map{right:14px;top:68px}
+#plan{position:fixed;top:14px;right:14px;z-index:3;background:var(--panel);border-radius:16px;backdrop-filter:blur(14px);padding:0 18px;min-height:44px;display:flex;align-items:center;color:inherit;text-decoration:none}#plan:hover{color:var(--on)}
+#list{display:flex;flex-direction:column;padding:0 6px 8px;max-height:calc(100vh - 90px);overflow:auto}
+button{font:inherit;color:inherit;background:none;border:0;min-height:40px;padding:0 12px;border-radius:10px;cursor:pointer;text-align:left}
+button:hover{background:rgba(255,255,255,.1)}button[aria-current=true]{color:var(--on)}:focus-visible{outline:2px solid var(--on);outline-offset:-2px}canvas#c:focus-visible{outline:none}
+#credit{padding:8px 12px 4px;opacity:.7;font-size:12px}
+#pc{display:block;width:210px;height:262px;margin:0 12px 12px;cursor:pointer}
+#help{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--panel);border-radius:14px;padding:10px 18px;max-width:calc(100vw - 28px);transition:opacity .6s;pointer-events:none;backdrop-filter:blur(14px);z-index:3;text-align:center}
+#joy{position:fixed;left:22px;bottom:28px;width:116px;height:116px;border-radius:50%;background:rgba(34,25,18,.38);border:1px solid rgba(255,255,255,.22);touch-action:none;display:none;z-index:3}#joy i{position:absolute;left:35px;top:35px;width:46px;height:46px;border-radius:50%;background:rgba(251,244,232,.8)}
+#nav{position:fixed;right:14px;bottom:22px;display:flex;align-items:center;background:var(--panel);border-radius:22px;backdrop-filter:blur(14px);z-index:3}#nav button{min-width:44px;min-height:44px;border-radius:22px;text-align:center}#nav span{min-width:104px;text-align:center}#nav span{max-width:190px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#nav svg{width:18px;height:18px;display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#house{position:fixed;inset:0;z-index:1}#say{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:var(--panel);backdrop-filter:blur(14px);border-radius:14px;padding:9px 16px;z-index:4;max-width:calc(100vw - 28px);text-align:center}
+#tools{position:fixed;left:14px;bottom:22px;z-index:3;max-width:calc(100vw - 350px)}#bar2{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;background:var(--panel);border-radius:22px;backdrop-filter:blur(14px);padding:2px 8px}#bar2 .seg{display:flex}#bar2 button{min-height:44px}#bar2 button[aria-pressed=true]{color:var(--on)}#bar2 button:disabled{opacity:.5}#bar2 label{display:flex;align-items:center;gap:8px;padding:0 10px}#hour{width:120px;accent-color:var(--on)}#hourv{min-width:42px}#tbtn{display:none}
+#act{position:fixed;left:50%;top:60%;transform:translateX(-50%);z-index:3;background:var(--on);color:#2a1c10;font-weight:600;border-radius:22px;min-height:46px;padding:0 22px}#act:hover{background:#f3c892}
+.live #act,.live #places,.live #map,.live #nav,.live #help,.live #joy{display:none!important}
+@media(pointer:coarse),(max-width:900px){#tools{left:auto;right:14px;bottom:76px;max-width:calc(100vw - 28px);display:flex;flex-direction:column;align-items:flex-end;gap:8px}.live #tools{bottom:22px}#tbtn{display:block;background:var(--panel);backdrop-filter:blur(14px);border-radius:22px;min-height:44px;padding:0 18px}#bar2{display:none;flex-direction:column;align-items:flex-start;padding:8px;border-radius:16px}#tools.open #bar2{display:flex}#bar2 .seg{flex-wrap:wrap}}
+@media(pointer:coarse){#joy{display:block}#help{bottom:160px}}@media(max-width:620px){#pc{width:150px;height:187px}}[hidden]{display:none!important}
+#plan{display:none!important}#map{top:14px}</style>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js","three/addons/":"./lib/addons/"}}</script>
+</head><body>
+<canvas id="c" tabindex="0" aria-label="3D living room"></canvas><div id="fade"></div>
+<details id="places" hidden><summary>Places</summary><div id="list"></div></details>
+<a id="plan" href="../index.html" hidden>Floor plan</a>
+<details id="map" hidden><summary>Map</summary><canvas id="pc" width="420" height="524" aria-label="Map of this floor. Click a spot to walk there."></canvas></details>
+<div id="nav" hidden><button id="prev" aria-label="Previous place"><svg viewBox="0 0 20 20"><path d="M12 4l-6 6 6 6"/></svg></button><span id="here" aria-live="polite"></span><button id="next" aria-label="Next place"><svg viewBox="0 0 20 20"><path d="M8 4l6 6-6 6"/></svg></button><button id="full" aria-label="Full screen" hidden><svg viewBox="0 0 20 20"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4"/></svg></button></div>
+<div id="tools" hidden><div id="bar2"><div class="seg" id="modes" role="group" aria-label="View"><button data-m="walk" aria-pressed="true">Walk</button><button data-m="doll" aria-pressed="false">Dollhouse</button><button data-m="edit" aria-pressed="false" hidden>Edit interior</button></div><div class="seg" id="floors" role="group" aria-label="Floor"><button data-f="-1">Road</button><button data-f="0">Ground</button><button data-f="1">First</button><button data-f="2">Second</button><button data-f="3">Terrace</button></div><label>Sun <input id="hour" type="range" min="5" max="21" step="0.25" value="8.5"><span id="hourv">8:30</span></label><button id="hq" aria-pressed="true">Soft shadows on</button><button id="dl" hidden>Download 3D model</button></div><button id="tbtn">Views</button></div><button id="act" hidden>Open pantry</button><div id="say" role="status" hidden></div>
+<div id="help" hidden></div><div id="joy" hidden><i></i></div>
+<div id="load"><h1>Our new home</h1><p id="msg">Bringing in the furniture and the light</p><div id="bar"><i></i></div></div>
+<script src="docs.js"></script>
+<script type="module" src="app.js"></script>
+</body></html>
