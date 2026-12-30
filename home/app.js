@@ -133,7 +133,7 @@ async function boot(){
  shadows();world=W;grid(R);pantry(false);probes();probes();resize();place(START);
  for(const i of['places','plan','map','joy','nav'])$(i).hidden=false;hint();drawPlan();requestAnimationFrame(frame);
  $('load').style.opacity=0;setTimeout(()=>$('load').remove(),900);
- window.__walk={keys,sim:motion,spots:()=>[...G.values()],DO,pantry,step:pantryStep,walkTo,mv(b){moving=b},reset(){accN=0},THREE,scene,camera,pl,U,renderer,PROBES,post,draw,get N(){return accN},still,FAN,expo:()=>ex,H,show,setHour,eyes(x,z,f){ex=EXP[zoneAt(x,z,f)]}};document.documentElement.dataset.ready=1}
+ window.__walk={keys,sim:motion,spots:()=>[...G.values()],DO,pantry,step:pantryStep,walkTo,mv(b){moving=b},reset(){accN=0},THREE,scene,camera,pl,U,renderer,PROBES,post,draw,get N(){return accN},still,FAN,expo:()=>ex,H,show,setHour,eyes(x,z,f){const k=zoneAt(x,z,f);ex=EXP[k]*DUSK*(k==='out'||k==='balcony'?FRONT:1)}};document.documentElement.dataset.ready=1}
 
 // ---------- sun shadow maps, drawn once ----------
 let SC=null;function shadows(){const sc=SC?.sc||new THREE.Scene();sc.matrixWorldAutoUpdate=false;const L=SC?.L||casters.map(([o,s])=>{const c=o.isInstancedMesh?Object.assign(new THREE.InstancedMesh(o.geometry,depthMat(o.material),o.count),{instanceMatrix:o.instanceMatrix}):new THREE.Mesh(o.geometry,depthMat(o.material));c.matrixWorld.copy(o.matrixWorld);c.frustumCulled=false;c.userData.s=s;sc.add(c);return c});SC??={sc,L,rt:{}};
@@ -194,7 +194,7 @@ addEventListener('resize',()=>world&&resize());
 const still=n=>{accN=0;for(let i=0;i<n;i++)draw()};
 
 // ---------- eyes: brighter indoors, darker towards the garden ----------
-const EXP={hall:1.5,void:1.45,dine:.95,pass:2.4,up:2.3,stair:3.4,pantry:1.6,balcony:1.5,bed:1.7,bed1:2.3,bath:1.3,out:.85,puja:1.05};
+const EXP={hall:1.5,void:1.45,dine:.95,pass:1.7,up:1.25,stair:1.9,pantry:1.6,balcony:1.5,bed:1.7,bed1:2.3,bath:1.3,out:.85,puja:1.05};
 function zoneAt(x,z,f){if(f>11&&z>39.2)return'balcony';if(f<1.4&&x>32.8&&x<36.4&&z>9.8&&z<13)return'pantry';if(x<12.6||x>41.6||z<5||z>40.5)return'out';if(f>2&&x>32.7&&x<41&&z<19)return'stair';if(f<3&&z<18.4&&x<32.6||f>11&&(x<25.4||x<32.6&&z<20.9))return x>27.3&&z<14.2||f>11&&x<16.2&&z>21&&z<28.2?'bath':f>11&&z<19?'bed1':'bed';if(f<1.4&&z<9.6&&x>32.8)return'bath';if(f>9)return x>25.2&&z>24.4?'void':'up';if(f<1.6&&x>25.4&&x<30&&z>16.6&&z<22.4)return'puja';return x<=25.2&&z>18.6?'dine':z<22.4?'pass':'hall'}
 
 // ---------- walking ----------
@@ -247,7 +247,7 @@ function motion(dt){const turn=(to,k)=>{let d=to-pl.yaw;d=Math.atan2(Math.sin(d)
  const h=getH(pl.x,pl.z,pl.feet);pl.feet=Math.abs(h-pl.feet)<.003?h:pl.feet+(h-pl.feet)*Math.min(1,dt*10);}
 function frame(ms){if(H.on){H.sleep=1;return}const dt=Math.min((ms-last)/1000||0,.05),raw=ms-last;last=ms;motion(dt);
  camera.position.set(pl.x*F,(pl.feet+EYE)*F,pl.z*F);camera.rotation.set(pl.pitch,pl.yaw,0);camera.zoom+=(1/zoom-camera.zoom)*Math.min(1,dt*10);
- const te=EXP[zoneAt(pl.x,pl.z,pl.feet)]*DUSK;ex+=(te-ex)*Math.min(1,dt*1.6);if(RING.material.opacity>0)RING.material.opacity=Math.max(0,RING.material.opacity-dt*.7);
+ const zn=zoneAt(pl.x,pl.z,pl.feet),te=EXP[zn]*DUSK*(zn==='out'||zn==='balcony'?FRONT:1);ex+=(te-ex)*Math.min(1,dt*1.6);if(RING.material.opacity>0)RING.material.opacity=Math.max(0,RING.material.opacity-dt*.7);
  const v=[pl.x,pl.z,pl.feet,pl.yaw+pl.pitch*7,camera.zoom];let mv=0;for(let i=0;i<5;i++){mv+=Math.abs(v[i]-lastV[i]);lastV[i]=v[i]}const dm=pantryStep(dt);moving=mv>2e-4||dm||RING.material.opacity>0;if(moving)accN=Math.min(accN,mv>9?0:dm?5:9);
  FAN.children.length&&(FAN.rotation.y-=dt*4.2,FAN.updateMatrixWorld(true));
  // keep it smooth: smaller picture on slow graphics
@@ -275,10 +275,11 @@ const SPOT={'-1':'Front of the house',0:'Entrance',1:'Upstairs'};
 document.querySelectorAll('#floors button').forEach(b=>b.onclick=()=>{const f=+b.dataset.f;if(H.mode==='doll'||H.mode==='edit')return show(H.mode,f);
  if(f<2&&world){const k=VIEWS.findIndex(v=>v[0]===SPOT[f]);show('walk');go(k)}else{show('model',f)}});
 // the sun's path. At 8:30 it stands exactly where the stored light was calculated; other hours tint and dim that light
-let hour=8.5,sunQ=0,DUSK=1;const clk=h=>Math.floor(h)+':'+String(Math.round(h%1*60)).padStart(2,'0'),sst=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
+let hour=8.5,sunQ=0,DUSK=1,FRONT=1;const clk=h=>Math.floor(h)+':'+String(Math.round(h%1*60)).padStart(2,'0'),sst=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
 function setHour(h){hour=h;const a=(h-6)/12*Math.PI,se=.668*Math.sin(a),d=sst(-.04,.2,se),warm=1-sst(.1,.4067,se),el=Math.asin(Math.max(.06,se)),x=-Math.sin(a)*.808,z=Math.cos(a),l=Math.hypot(x,z)||1;
  SUN.set(x/l*Math.cos(el),Math.sin(el),z/l*Math.cos(el));const hi=sst(.4067,.6,se);SUNC.set(1,.8-.34*warm+.12*hi,.56-.4*warm+.24*hi).multiplyScalar(14*sst(0,.12,se));
  const same=Math.abs(h-8.5)<.01,k=same?1:.2+.8*d;U.uMax.value.set(1,same?1:.8+.2*d,same?1:.58+.42*d).multiplyScalar(MAXV*k);U.uSky.value.set(.012+.988*d,.018+.982*d*(1-.25*warm),.04+.96*d*(1-.4*warm));DUSK=1+.55*(1-d);
+ FRONT=1+1.6*(1-sst(-.15,.3,SUN.z))*(.35+.65*d);   // the front faces the morning sun: once the sun has gone behind the house, eyes open up in its shade
  shadows();accN=0}
 function sun(){$('hourv').textContent=clk(+$('hour').value);if(H.on&&H.root){const e=hb('#hour');e.value=$('hour').value;e.dispatchEvent(new Event('input'))}}
 $('hour').oninput=()=>{sun();if(!world||sunQ)return;sunQ=requestAnimationFrame(()=>{sunQ=0;setHour(+$('hour').value)})};
